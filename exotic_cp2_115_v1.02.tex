@@ -1,0 +1,1127 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,xcolor,microtype,needspace}
+\usepackage[noadjust]{cite}
+\usepackage[margin=1in]{geometry}
+\emergencystretch=1em
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns,arrows.meta,shapes.geometric}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\definecolor{failsK}{RGB}{204,58,52}
+\definecolor{unknownK}{RGB}{224,226,230}
+\definecolor{holdsK}{RGB}{34,139,74}
+\definecolor{priorK}{RGB}{152,202,166}
+\definecolor{archBlue}{RGB}{36,92,158}
+\definecolor{archTeal}{RGB}{20,126,118}
+\definecolor{archAmber}{RGB}{192,110,18}
+
+\hypersetup{
+  pdftitle={CP2, 2CP2, and 3CP2 Admit Infinitely Many Unmarked Exotic Smoothings with Negative Yamabe Invariant},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheoremstyle{breakstyle}
+  {6pt plus 2pt minus 1pt}{6pt plus 2pt minus 1pt}
+  {\itshape}{}
+  {\bfseries}{.}
+  {\newline}{}
+\theoremstyle{breakstyle}
+\newtheorem{question}[theorem]{Open Question}
+
+\title[Exotic $\mathbb{CP}^2$, $2\mathbb{CP}^2$, and $3\mathbb{CP}^2$ with Negative Yamabe Invariant]{\texorpdfstring{$\mathbb{CP}^2$, $2\mathbb{CP}^2$, and $3\mathbb{CP}^2$}{CP2, 2CP2, and 3CP2} Admit Infinitely Many Unmarked Exotic Smoothings with Negative Yamabe Invariant}
+\author{Dave Goel}
+\subjclass[2020]{Primary 57K41, 53C21; Secondary 57R57, 58J05, 53C27}
+\keywords{exotic smooth structures, complex projective plane, smooth Yamabe invariant, positive scalar curvature, Rosenberg conjecture, nonabelian monopoles, four-manifolds}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.25\baselineskip}
+
+\begin{abstract}
+Building on the Airy nonabelian monopole theory of~\cite{OAI-D, OAI-E}, we prove that $\mathbb{CP}^2$, $2\mathbb{CP}^2$, and $3\mathbb{CP}^2$ each admit infinitely many pairwise nondiffeomorphic unmarked exotic smoothings---extending to connected sums with odd-order spun lens spaces $B_n$ and $H_g = \#^g(S^1 \times S^3)$---with strictly negative smooth Yamabe invariant (addressing Kirby's list, \emph{K3}~\cite{Kir97, BKR26}, and Rosenberg~\cite{Ros07}). On $M_k = k\overline{\mathbb{CP}}^2$ ($k \in \{1, 2, 3\}$), coupling to $\widehat{K} = (\mathrm{Spin}(4) \times \mathrm{SU}(2)^4)/\langle(-1; -1, -1, -1, +1)\rangle$ with triple twist $w_2(P_A) = w_2(P_B) = w_2(P_C) = w_2(TX)$, $w_2(P_D) = 0$ keeps index zero, eliminates marked stabilizers, and gives bare $\overline{\mathbb{CP}}^2$ moduli space $(S^2)^3$ with Euler count $\pm 6$. Connected-sum polynomiality and orientation-sign squaring establish all-pairs unmarked nondiffeomorphism and uniform bounds $\mathcal{Y} \le -4\pi\sqrt{8 - 2k} < 0$ for $m = 1$ and all sufficiently large $m$, giving non-spin definite counterexamples to Rosenberg's conjecture (unconditionally for $k = 2, 3$, and in the small-perturbation chamber for $k = 1$).
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+\subsection{Main results}
+
+Let $E$ denote the oriented smooth homotopy four-sphere with calibrated Airy monopole degree $\nu(E) \not\equiv 0 \pmod{3}$ and smooth Yamabe invariant $\mathcal{Y}(E) = -8\sqrt{2}\,\pi$ from~\cite[Theorem~1.1]{OAI-E} (our proofs below use only~\cite[Theorems~4.1 and~10.3]{OAI-E}, summarized with the Airy monopole inputs from~\cite{OAI-D} in Section~\ref{sec:premises}). For integers $k \ge 1$, $n \ge 1$ odd, and $g \ge 0$, write
+\[
+C_k \;:=\; \#^k \mathbb{CP}^2, \qquad M_k \;:=\; -C_k \;=\; \#^k \overline{\mathbb{CP}}^2, \qquad H_g \;:=\; \#^g(S^1 \times S^3),
+\]
+with $H_0 = S^4$, and let $B_n := \partial\bigl((L(n, 1) \setminus \operatorname{int} B^3) \times B^2\bigr)$ denote the spin of the lens space $L(n, 1)$ (a spin rational homology four-sphere with $\pi_1(B_n) \cong \mathbb{Z}/n$ and positive Ricci curvature, with $B_1 = S^4$). For $m \ge 0$, define the oriented smooth four-manifolds
+\[
+X_{k, m} \;:=\; (-mE) \# C_k, \qquad X_{k, n; m} \;:=\; (-mE) \# C_k \# B_n, \qquad X_{k, n, g; m} \;:=\; (-mE) \# C_k \# B_n \# H_g,
+\]
+where $mE := \#^m E$ ($0E = S^4$) and $-mE := \#^m(-E)$. By Freedman's theorem~\cite{Fre82} and Brown's generalized Schoenflies theorem~\cite{Bro60}, each $X_{k, n, g; m}$ is orientation-preservingly homeomorphic to $C_k \# B_n \# H_g$.
+
+\begin{theorem}[Unmarked exotic smoothings and negative Yamabe bounds on $k\mathbb{CP}^2$]\label{thm:main-cp2}
+For each $k \in \{1, 2, 3\}$:
+\begin{enumerate}
+\item \textup{(All-pairs unmarked nondiffeomorphism)} The closed simply connected smooth four-manifolds $\{X_{k, m}\}_{m \ge 0}$ are pairwise nondiffeomorphic as unoriented smooth manifolds: for every $0 \le m < m'$, $X_{k, m}$ is not diffeomorphic to $X_{k, m'}$ in either orientation. In particular, every $X_{k, m}$ ($m \ge 1$) is an exotic smoothing of $k\mathbb{CP}^2$, yielding countably infinitely many pairwise nondiffeomorphic unmarked smooth structures on $\mathbb{CP}^2$, $2\mathbb{CP}^2$, and $3\mathbb{CP}^2$.
+\item \textup{(Explicit negative Yamabe bound and absence of positive scalar curvature)} For $m = 1$ and for all sufficiently large $m$ \textup{(}precisely, for every $m \ge 1$ outside the finite canonical exceptional set $Z_{k, 1} \subset \mathbb{Z}_{\ge 2}$ of Theorem~\ref{thm:poly}\textup{)}, every smooth Riemannian metric $g$ on $X_{k, m}$ satisfies
+\[
+\|R_g^-\|_{L^2(X_{k, m}, g)} \;\ge\; 4\pi\sqrt{8 - 2k}, \qquad \mathcal{Y}(X_{k, m}) \;\le\; -4\pi\sqrt{8 - 2k} \;<\; 0,
+\]
+where $R_g^- = \max\{-R_g, 0\}$. Explicitly:
+\[
+\mathcal{Y}(X_{1, m}) \le -4\sqrt{6}\,\pi \;\;(\text{on } \mathbb{CP}^2), \quad \mathcal{Y}(X_{2, m}) \le -8\pi \;\;(\text{on } 2\mathbb{CP}^2), \quad \mathcal{Y}(X_{3, m}) \le -4\sqrt{2}\,\pi \;\;(\text{on } 3\mathbb{CP}^2).
+\]
+Consequently, for every $m \ge 1$ outside $Z_{k, 1}$ \textup{(}including $m = 1$ and all sufficiently large $m$\textup{)}, $X_{k, m}$ admits no Riemannian metric of positive scalar curvature.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+{\footnotesize\textbf{(a) BEFORE this paper:} prior Yamabe invariants ($k\mathbb{CP}^2$ exotic smoothings with $\mathcal{Y} < 0$ open)}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.91\textwidth,
+  height=4.55cm,
+  xmin=-0.35, xmax=4.35,
+  ymin=-14.2, ymax=22.4,
+  xtick={0, 1, 2, 3, 4},
+  xticklabels={{$k{=}0$}, {$k{=}1$}, {$k{=}2$}, {$k{=}3$}, {$k{=}4$}},
+  xticklabel style={font=\scriptsize},
+  ytick={-12, -8, -4, 0, 4, 8, 12, 16, 20},
+  yticklabels={$-12\pi$, $-8\pi$, $-4\pi$, $0$, $+4\pi$, $+8\pi$, $+12\pi$, $+16\pi$, $+20\pi$},
+  yticklabel style={font=\scriptsize},
+  ylabel={Smooth Yamabe\\invariant $\mathcal{Y}$},
+  ylabel style={align=center},
+  label style={font=\footnotesize\bfseries},
+  grid=major,
+  grid style={black!10},
+  legend style={at={(0.5,1.05)}, anchor=south, legend columns=2, font=\scriptsize, fill=white, draw=black!35, cells={anchor=west}, column sep=6pt, inner sep=2pt},
+  clip=false,
+]
+  \fill[holdsK!8] (axis cs:-0.35, 0) rectangle (axis cs:4.35, 22.4);
+  \fill[unknownK!35] (axis cs:-0.35, -14.2) rectangle (axis cs:4.35, 0);
+  \draw[black!75, dashed, line width=1.0pt] (axis cs:-0.35, 0) -- (axis cs:4.35, 0);
+
+  \node[anchor=south east, font=\scriptsize\bfseries, text=holdsK!80!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt]
+    at (axis cs:4.28, 0.70) {PSC metric exists ($\mathcal{Y} > 0$)};
+
+  \addplot[only marks, mark=square, mark size=2.6pt, line width=1.25pt, holdsK!80!black] coordinates {(0, 19.596)};
+  \addlegendentry{Standard $S^4$: $\mathcal{Y}(S^4) = 8\sqrt{6}\pi$~\cite{Oba71}}
+
+  \addplot[holdsK!80!black, line width=1.5pt, mark=square*, mark size=2.3pt] coordinates {(1, 16.971) (2, 16.971) (3, 16.971)};
+  \addlegendentry{Standard $k\mathbb{CP}^2$: $\mathcal{Y} \ge 12\sqrt{2}\pi$~\cite{GL98, Kob87}}
+
+  \addplot[only marks, mark=o, mark size=3.1pt, line width=1.25pt, archBlue] coordinates {(0, -11.314)};
+  \addlegendentry{Prior spin $E$~\cite{OAI-E}: $\mathcal{Y}(E) = -8\sqrt{2}\pi$}
+
+  \addlegendimage{failsK, line width=1.8pt, mark=*, mark size=2.4pt}
+  \addlegendentry{\textbf{After:} bound $\mathcal{Y} \le -4\pi\sqrt{8 - 2k}$ ($X_{k,n,g;m}$)}
+
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:1, 16.971) -- (axis cs:1, 19.6);
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:2, 16.971) -- (axis cs:2, 19.6);
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:3, 16.971) -- (axis cs:3, 19.6);
+
+  \node[font=\scriptsize, text=holdsK!80!black, anchor=west] at (axis cs:0.14, 19.8) {$8\sqrt{6}\pi$};
+  \node[font=\scriptsize\bfseries, text=holdsK!80!black, anchor=north] at (axis cs:2.00, 15.6) {$\mathcal{Y}(k\mathbb{CP}^2) \ge 12\sqrt{2}\pi \approx 16.97\pi$};
+  \node[font=\scriptsize, text=archBlue, anchor=west] at (axis cs:0.10, -11.3) {$-8\sqrt{2}\pi$};
+
+  \node[font=\scriptsize, text=black!80, align=center, draw=black!45, dashed, line width=0.8pt, fill=white, fill opacity=0.92, text opacity=1, rounded corners=2pt, inner sep=3.2pt]
+    at (axis cs:2.25, -7.2)
+    {\textbf{OPEN before this paper ($k{=}1,2,3$):}\\[-0.5pt]
+     Unmarked $\infty$ exotic $k\mathbb{CP}^2$, negative $\mathcal{Y}$, non-spin definite Rosenberg};
+\end{axis}
+\end{tikzpicture}
+
+\medskip
+{\footnotesize\textbf{(b) AFTER this paper:} our unmarked exotic smoothings $X_{k,n,g;m}$ ($k \in \{1, 2, 3\}$) fill $\mathcal{Y} < 0$}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.91\textwidth,
+  height=4.95cm,
+  xmin=-0.35, xmax=4.35,
+  ymin=-14.2, ymax=22.4,
+  xtick={0, 1, 2, 3, 4},
+  xticklabels={{$k{=}0$\\[-1pt]($S^4$, spin)}, {$k{=}1$\\[-1pt]($\mathbb{CP}^2$)}, {$k{=}2$\\[-1pt]($2\mathbb{CP}^2$)}, {$k{=}3$\\[-1pt]($3\mathbb{CP}^2$)}, {$k{=}4$\\[-1pt]($q_D{=}0$ limit)}},
+  xticklabel style={align=center, font=\scriptsize},
+  ytick={-12, -8, -4, 0, 4, 8, 12, 16, 20},
+  yticklabels={$-12\pi$, $-8\pi$, $-4\pi$, $0$, $+4\pi$, $+8\pi$, $+12\pi$, $+16\pi$, $+20\pi$},
+  yticklabel style={font=\scriptsize},
+  xlabel={Definite Betti number $k = b_2(k\mathbb{CP}^2)$},
+  ylabel={Smooth Yamabe\\invariant $\mathcal{Y}$},
+  ylabel style={align=center},
+  label style={font=\footnotesize\bfseries},
+  grid=major,
+  grid style={black!10},
+  clip=false,
+]
+  \fill[holdsK!8] (axis cs:-0.35, 0) rectangle (axis cs:4.35, 22.4);
+  \fill[failsK!7] (axis cs:-0.35, -14.2) rectangle (axis cs:4.35, 0);
+  \draw[black!75, dashed, line width=1.0pt] (axis cs:-0.35, 0) -- (axis cs:4.35, 0);
+
+  \node[anchor=south east, font=\scriptsize\bfseries, text=holdsK!80!black, fill=white, fill opacity=0.90, text opacity=1, inner sep=1.2pt]
+    at (axis cs:4.28, 0.70) {PSC metric exists ($\mathcal{Y} > 0$)};
+  \node[anchor=north west, font=\scriptsize\bfseries, text=failsK!85!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.2pt]
+    at (axis cs:1.08, -0.55) {No PSC ($\mathcal{Y} \le 0$): Rosenberg ($n{=}1, g{=}0$)};
+
+  \addplot[only marks, mark=square, mark size=2.6pt, line width=1.25pt, holdsK!80!black] coordinates {(0, 19.596)};
+  \addplot[holdsK!80!black, line width=1.5pt, mark=square*, mark size=2.3pt] coordinates {(1, 16.971) (2, 16.971) (3, 16.971)};
+  \addplot[only marks, mark=o, mark size=3.1pt, line width=1.25pt, archBlue] coordinates {(0, -11.314)};
+
+  \addplot[domain=0:4, samples=80, failsK, line width=1.8pt] {-4*sqrt(8 - 2*x)};
+  \addplot[only marks, mark=*, mark size=3.1pt, failsK] coordinates {(1, -9.798) (2, -8.000) (3, -5.657)};
+  \addplot[only marks, mark=diamond*, mark size=2.7pt, black!65] coordinates {(4, 0)};
+
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:1, 16.971) -- (axis cs:1, 19.6);
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:2, 16.971) -- (axis cs:2, 19.6);
+  \draw[-{Stealth[length=3.5pt]}, holdsK!80!black, line width=0.95pt] (axis cs:3, 16.971) -- (axis cs:3, 19.6);
+
+  \draw[-{Stealth[length=3.8pt]}, failsK, line width=1.1pt] (axis cs:1, -9.798) -- (axis cs:1, -12.8);
+  \draw[-{Stealth[length=3.8pt]}, failsK, line width=1.1pt] (axis cs:2, -8.000) -- (axis cs:2, -11.0);
+  \draw[-{Stealth[length=3.8pt]}, failsK, line width=1.1pt] (axis cs:3, -5.657) -- (axis cs:3, -8.7);
+
+  \node[font=\scriptsize, text=holdsK!80!black, anchor=west] at (axis cs:0.14, 19.8) {$8\sqrt{6}\pi$};
+  \node[font=\scriptsize\bfseries, text=holdsK!80!black, anchor=north] at (axis cs:2.15, 15.6) {$\mathcal{Y}(k\mathbb{CP}^2) \ge 12\sqrt{2}\pi$};
+
+  \node[font=\scriptsize, text=archBlue, anchor=west] at (axis cs:0.10, -12.6) {$-8\sqrt{2}\pi$};
+  \node[font=\scriptsize\bfseries, text=failsK, anchor=south east] at (axis cs:0.93, -9.2) {$-4\sqrt{6}\pi$};
+  \node[font=\scriptsize\bfseries, text=failsK, anchor=north west] at (axis cs:2.08, -8.8) {$-8\pi$};
+  \node[font=\scriptsize\bfseries, text=failsK, anchor=north west] at (axis cs:3.08, -7.2) {$-4\sqrt{2}\pi$};
+  \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:4.06, -2.0) {$t_{4,i}{=}0$};
+
+  \draw[<->, archTeal, line width=1.15pt] (axis cs:1.00, -9.0) -- (axis cs:1.00, 16.1);
+  \node[font=\scriptsize\bfseries, text=archTeal, anchor=west, align=left, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.6pt, rounded corners=1.5pt]
+    at (axis cs:1.10, 6.2) {Homeomorphic smoothings jump\\[-1pt]by $\ge 22.6\pi$--$26.7\pi$ ($\mathcal{Y}$ not top.\ inv.)};
+\end{axis}
+\end{tikzpicture}
+\caption{Before-and-after comparison of smooth Yamabe invariants $\mathcal{Y}$ on $S^4$ and $k\mathbb{CP}^2$. \textbf{(a) Before this paper:} standard $S^4$ ($\mathcal{Y}(S^4) = 8\sqrt{6}\pi$~\cite{Oba71}) and $k\mathbb{CP}^2$ ($\mathcal{Y}(k\mathbb{CP}^2) \ge 12\sqrt{2}\pi > 0$~\cite{Oba71, GL98, Kob87}, upward arrows) plus the spin homotopy sphere $E$ ($\mathcal{Y}(E) = -8\sqrt{2}\pi$~\cite{OAI-E}); unmarked exotic smoothings and negative $\mathcal{Y}$ on $k\mathbb{CP}^2$ ($k \in \{1,2,3\}$) remained open. \textbf{(b) After this paper:} every prior point remains in place, while our unmarked exotic smoothings $X_{k,n,g;m} = (-mE) \# k\mathbb{CP}^2 \# B_n \# H_g$ ($k \in \{1,2,3\}$, $m = 1$ and all $m \notin Z_{k,n}$, Theorems~\ref{thm:main-cp2}--\ref{thm:hg}) satisfy $\mathcal{Y} \le -4\pi\sqrt{8-2k} < 0$ (crimson dots and downward arrows); at $k = 4$, the $q_D = 0$ target charge hits $t_{4,i} = 0$.}
+\label{fig:yamabe}
+\end{figure}
+
+\begin{theorem}[Topological non-invariance of $\mathcal{Y}$ and Rosenberg's conjecture]\label{thm:rosenberg}
+For each $k \in \{1, 2, 3\}$, the standard smooth structure $C_k = k\mathbb{CP}^2$ admits a metric of positive scalar curvature with $\mathcal{Y}(C_k) \ge Y(\mathbb{CP}^2, [g_{\mathrm{FS}}]) = 12\sqrt{2}\,\pi > 0$ \textup{(}by Obata~\cite{Oba71}, Gursky--LeBrun~\cite{GL98}, and Kobayashi~\cite[Theorem~2]{Kob87}\textup{)}, whereas Theorem~\ref{thm:main-cp2} produces infinitely many pairwise nondiffeomorphic homeomorphic smoothings $X_{k, m}$ \textup{(}all $m \ge 1$ outside $Z_{k, 1}$\textup{)} satisfying $\mathcal{Y}(X_{k, m}) \le -4\pi\sqrt{8 - 2k} < 0$ \textup{(}Figure~\ref{fig:yamabe}\textup{)}. Thus:
+\begin{enumerate}
+\item The smooth Yamabe invariant $\mathcal{Y}$ is not a homeomorphism invariant on $\mathbb{CP}^2$, $2\mathbb{CP}^2$, or $3\mathbb{CP}^2$.
+\item For $k \in \{2, 3\}$ and every $m \ge 1$ outside $Z_{k, 1}$ \textup{(}including $m = 1$ and all sufficiently large $m$\textup{)}, $X_{k, m}$ provides an unconditional, chamber-independent closed simply connected non-spin definite counterexample to Rosenberg's positive-scalar-curvature conjecture~\cite[Conjecture~1.19]{Ros07} with strictly negative Yamabe invariant \textup{(}on $-X_{k, m}$ one has $b_2^+ = 0$, while on $+X_{k, m}$ one has $b_2^+ = k \ge 2$ and all Seiberg--Witten invariants vanish identically\textup{)}. For $k = 1$ and every $m \ge 1$ outside $Z_{1, 1}$, $-X_{1, m}$ has $b_2^+ = 0$ and on $+X_{1, m}$ \textup{(}$b_2^+ = 1$\textup{)} the Seiberg--Witten invariant vanishes in the small-perturbation \textup{(}positive-scalar-curvature\textup{)} chamber \textup{(}matching standard $\mathbb{CP}^2$, with wall-crossing $\pm 1$ in the opposite chamber\textup{)}, refuting Rosenberg's conjecture under the small-perturbation-chamber reading.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Comparison of prior and contemporaneous smooth four-manifold and Yamabe results with Theorems~\ref{thm:main-cp2}--\ref{thm:hg}.}
+\label{tab:comparison}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+Work & Topology & Smoothings & Yamabe / PSC status \\
+\midrule
+Freedman~\cite{Fre82}; Obata~\cite{Oba71}; Gursky--LeBrun~\cite{GL98}; Kobayashi~\cite{Kob87}; Gromov--Lawson~\cite{GL80}; \cite{Kir97, BKR26} & $k\mathbb{CP}^2$, $k\mathbb{CP}^2 \# B_n \# H_g$ & Same homeomorphism type (under these connected sums); exotic $k\mathbb{CP}^2$ open~\cite{Kir97, BKR26} & Standard $\mathcal{Y}(k\mathbb{CP}^2) \ge 12\sqrt{2}\,\pi > 0$ (admits PSC) \\
+\addlinespace[1.5pt]
+Ishida--LeBrun~\cite{IL03} & Simply conn.\ non-spin \emph{indefinite} & Exotic sums (SW theory, $b_2^+ \ge 1$) & Counterexamples to~\cite[Conj.~1.19]{Ros07} with $\mathcal{Y} = 0$ and $\mathcal{Y} < 0$ (indefinite) \\
+\addlinespace[1.5pt]
+OpenAI~\cite{OAI-D, OAI-E} (Dec~4, 2026) & Spin odd-$H_1$ $\mathbb{Q}HS^4$ ($S^4$, $B_n$, $b_2 = 0$) & $\infty$ unmarked exotic $S^4$, $B_n$ & $\mathcal{Y}(E) = -8\sqrt{2}\,\pi < 0$; spin $b_2 = 0$ counterexamples to~\cite{Ros07} \\
+\addlinespace[1.5pt]
+Akhmedov--Park~\cite{AP26} (Dec~8, 2026) & $k\mathbb{CP}^2$ (via Khovanov); $B_n \# H_g$ (via~\cite{OAI-D, OAI-E}) & Exotic $k\mathbb{CP}^2$ existence \& $\infty$ \emph{marked} pairs; unmarked open~\cite[p.~5]{AP26} & Negative $\mathcal{Y}$ only for $b_2 = 0$ ($H_g$, $B_n \# H_g$); $k\mathbb{CP}^2$ open \\
+\addlinespace[2pt]
+\textbf{This paper} (Thms.~\ref{thm:main-cp2}--\ref{thm:hg}, via~\cite{OAI-D, OAI-E} only) & $k\mathbb{CP}^2$, $k\mathbb{CP}^2 \# B_n \# H_g$ ($k \in \{1, 2, 3\}$) & All-pairs $\infty$ \emph{unmarked} exotic smoothings (either orientation) & $\mathcal{Y} \le -4\pi\sqrt{8 - 2k} < 0$ ($m \notin Z_{k, n}$; no PSC); non-spin \emph{definite} counterexamples to~\cite{Ros07} (unconditional for $k{=}2,3$; PSC-chamber for $k{=}1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Triple-twist polynomial invariant and spun lens space blowups]\label{thm:bn}
+For every $k \in \{1, 2, 3\}$ and every odd integer $n \ge 1$, there exists a nonconstant polynomial $P_{k, n} \in \mathbb{Q}[x]$ \textup{(}not claimed to be unique\textup{)}, obtained from a simultaneous rational solution of the finite-diagram linear constraints on the ordered connected-sum words $Y_m = M_k \# B_n \# mE$, whose square $P_{k, n}(m)^2$ is invariant under orientation-preserving diffeomorphisms between terms of the family \textup{(}and independent of any homology basis choice\textup{)}, satisfying
+\[
+P_{k, n}(0) \;=\; 0, \qquad |P_{k, n}(1)| \;=\; 6^k \, |\eta_{B_n} \, \nu(E)| \;>\; 0,
+\]
+with $\eta_{B_n}$ the odd integer framed flat degree of $B_n$ from~\cite[\S 12.3]{OAI-D}. Consequently, for each $k \in \{1, 2, 3\}$ and every odd $n \ge 1$, the manifolds $\{X_{k, n; m}\}_{m \ge 0}$ are pairwise nondiffeomorphic as unoriented smooth manifolds, and there is a finite canonical exceptional set $Z_{k, n} \subset \mathbb{Z}_{\ge 2}$ \textup{(}Theorem~\ref{thm:poly}\textup{)} such that for every $m \ge 1$ outside $Z_{k, n}$ \textup{(}including $m = 1$ and all sufficiently large $m$\textup{)}, every Riemannian metric $g$ on $X_{k, n; m}$ satisfies $\|R_g^-\|_{L^2} \ge 4\pi\sqrt{8 - 2k}$ and $\mathcal{Y}(X_{k, n; m}) \le -4\pi\sqrt{8 - 2k} < 0$.
+\end{theorem}
+
+\begin{theorem}[Extension to connected sums with $H_g$]\label{thm:hg}
+For every $k \in \{1, 2, 3\}$, every odd integer $n \ge 1$, and every integer $g \ge 0$, the unmarked smooth four-manifolds $\{X_{k, n, g; m}\}_{m \ge 0}$ are pairwise nondiffeomorphic as unoriented smooth manifolds \textup{(}for all $0 \le m < m'$\textup{)}. Moreover, for every $m \ge 1$ outside $Z_{k, n}$ \textup{(}including $m = 1$ and all sufficiently large $m$\textup{)},
+\[
+\mathcal{Y}(X_{k, n, g; m}) \;=\; \mathcal{Y}(X_{k, n; m}) \;\le\; -4\pi\sqrt{8 - 2k} \;<\; 0,
+\]
+so $X_{k, n, g; m}$ admits no metric of positive scalar curvature \textup{(}whereas standard $C_k \# B_n \# H_g$ admits positive scalar curvature by~\cite{GL80, Rei24}\textup{)}.
+\end{theorem}
+
+\subsection{Context and proof architecture}
+
+Whether closed simply connected definite four-manifolds $C_k = k\mathbb{CP}^2$ admit exotic smooth structures---and if so, whether infinitely many exist and with what scalar-curvature geometry---has long stood at the center of four-manifold topology, highlighted prominently in Kirby's problem list~\cite[Problem~4.86]{Kir97} and its 2026 AMS successor \emph{K3}~\cite[Problems~4.2, 4.3(a), and~4.128]{BKR26}, as well as Rosenberg's positive-scalar-curvature conjecture~\cite[Conjecture~1.19]{Ros07} (Table~\ref{tab:comparison}). Because $b_2^+(M_k) = 0$ on the negative-definite orientation and $C_k$ carries no nontrivial ordinary Seiberg--Witten invariants separating definite smoothings via standard adjunction arguments, classical gauge theory left both the existence of exotic $k\mathbb{CP}^2$'s and the possible failure of positive scalar curvature on them unresolved (see LeBrun~\cite{LeB99}, Ishida--LeBrun~\cite{IL03}, Rosenberg~\cite[Conjecture~1.19]{Ros07}, and Chen~\cite{Che26}, who reduced symplectic exotic $\mathbb{CP}^2$'s with finite-order symmetries to fillings of twelve plumbed three-manifolds).
+
+Following OpenAI's December~4, 2026 preprints constructing exotic homotopy four-spheres via two independent mechanisms---Khovanov skein lasagna modules~\cite{OAI-X, OAI-F, OAI-M} and Airy nonabelian monopoles~\cite{OAI-D, OAI-E}---several contemporaneous works explored immediate consequences:
+\begin{itemize}
+\item \emph{Akhmedov and Park}~\cite{AP26} (December~8, 2026) used the Khovanov skein lasagna spheres of~\cite{OAI-X, OAI-M} to deduce \emph{existence} of exotic smoothings of $C_k = k\mathbb{CP}^2$ for every $k \ge 1$ (\cite[Corollary~1.1]{AP26}), nonsymplecticity of $C_k \# (-X_i)$, and infinitude of \emph{marked} pairs $(C_k \# (-X_i), \text{marked projective lines})$ (\cite[Theorem~2]{AP26}). However, as they record explicitly (\cite[\S 2, p.~5]{AP26}), pairwise distinction of \emph{unmarked} smoothings of $C_k$ at fixed $k$ remains open under skein-lasagna methods, and their negative-Yamabe infinite families from~\cite{OAI-D, OAI-E} treat only $H_g$ and $B_n \# H_g$ (\cite[\S 5 and Theorem~7]{AP26}), where $b_2 = 0$.
+\item \emph{Verjovsky}~\cite{Ver26} (December~6, 2026) derived consequences of the non-embedding of punctured Khovanov spheres for exotic four-tori, exotic $\mathbb{R}^4$'s, and McCord solenoids.
+\item \emph{Kronheimer}~\cite{Kro26} and \emph{Szab\'o}~\cite{Sza26} (December~10, 2026) constructed minimal symplectic exotic smoothings in the signature-zero indefinite regime ($S^2 \times S^2$ and $\mathbb{CP}^2 \# \overline{\mathbb{CP}}^2$).
+\end{itemize}
+
+\emph{What is new here.} Neither~\cite{OAI-D, OAI-E} nor~\cite{AP26, Ver26} settles either (i)~infinitely many pairwise nondiffeomorphic \emph{unmarked} smooth structures on $\mathbb{CP}^2$, $2\mathbb{CP}^2$, or $3\mathbb{CP}^2$, or (ii)~strictly negative smooth Yamabe invariants and absence of positive-scalar-curvature metrics on exotic $\mathbb{CP}^2$, $2\mathbb{CP}^2$, or $3\mathbb{CP}^2$. Moreover,~\cite[Theorem~4.1]{OAI-D} is restricted to spin rational homology four-spheres with odd-order first homology ($H^2(X; \mathbb{F}_2) = 0$, $w_2(TX) = 0$) and does not apply to $M_k = k\overline{\mathbb{CP}}^2$. For Rosenberg's positive-scalar-curvature criterion~\cite[Conjecture~1.19]{Ros07}, prior counterexamples consist of closed simply connected non-spin \emph{indefinite} manifolds with $\mathcal{Y} = 0$ and $\mathcal{Y} < 0$ (Ishida--LeBrun~\cite[Theorem~A]{IL03}, such as $X \# X \# \overline{\mathbb{CP}}^2$ with $\mathcal{Y} = -8\sqrt{2}\,\pi$, where $X$ is the double plane branched over a smooth octic) and spin $b_2 = 0$ manifolds~\cite[\S 1]{OAI-D}; Theorem~\ref{thm:rosenberg} gives closed simply connected \emph{non-spin definite} counterexamples with strictly negative smooth Yamabe invariant (unconditionally in both orientations for $k = 2, 3$, and in the small-perturbation chamber for $k = 1$). All gauge-theoretic arguments below rely exclusively on the Airy monopole preprints~\cite{OAI-D, OAI-E} (independently of Khovanov skein lasagna homology), while Theorem~\ref{thm:hg} additionally uses circle-surgery cancellation~\cite[Proposition~4]{AP26} (verified in Lemma~\ref{lem:hg-cancel}) and Yamabe surgery invariance~\cite{Pet98, ADH13} (Lemma~\ref{lem:yamabe-hg}).
+
+\emph{The canonical triple Stiefel--Whitney twist.} Putting Airy monopoles on non-spin $M_k = k\overline{\mathbb{CP}}^2$ via a single twisted $\mathrm{SO}(3)_A$-bundle with $w_2(P_A) = w_2(TM_k)$ raises the Fredholm index to $+2k$, forcing Donaldson $\mu$-class insertions whose extension across codimension-$1$ point-bubbling faces would be delicate. Instead, we exploit the fact that the spinor representation $W = (U_A \otimes_{\mathbb{C}} U_B \otimes_{\mathbb{C}} U_C) \otimes_{\mathbb{R}} \mathbb{R}^3_D$ couples three defining $\mathrm{SU}(2)$ doublets to $S^+$, and take the \emph{canonical triple twist}
+\[
+w_2(P_A) \;=\; w_2(P_B) \;=\; w_2(P_C) \;=\; w_2(TX), \qquad w_2(P_D) \;=\; 0.
+\]
+Because all four classes $w_2(P_A), w_2(P_B), w_2(P_C), w_2(TX)$ agree, the lifting obstruction modulo the diagonal vanishes, and $H^1(X; (\mathbb{Z}/2)^3) = 0$ yields a unique lift up to isomorphism to the compact extension
+\[
+\widehat{K} \;=\; \bigl(\mathrm{Spin}(4) \times \mathrm{SU}(2)^4\bigr) \big/ \langle (-1; -1, -1, -1, +1) \rangle \;\longrightarrow\; \mathrm{SO}(4)
+\]
+with kernel $G = \mathrm{SU}(2)^4$. This choice has four consequences:
+\begin{enumerate}
+\item \emph{Exact index zero with no $\mu$-insertions:} The framed index $I_k(q) = 3k - 4(q_A + q_B + q_C) - 24 q_D$ satisfies $I_k(\beta_k) = 0$ at $\beta_k = (\frac{k}{4}, \frac{k}{4}, \frac{k}{4}, 0)$ and $I_k(t_k) = 12 = \dim G$ (unframed index $d_k(t_k) = 0$) at $t_k = (\frac{k}{4}-1, \frac{k}{4}-1, \frac{k}{4}-1, 0)$, with $t_{k, i} = \frac{k}{4} - 1 < 0$ ($i \in \{A, B, C\}$) for $k \in \{0, 1, 2, 3\}$.
+\item \emph{Canonical and basis-free:} Since $w_2(P_i) = w_2(TX)$ depends only on $TX$, no basis of $H^2(M_k; \mathbb{Z})$ enters the equations.
+\item \emph{Complete marked stabilizer elimination (Section~\ref{sec:stab}):} Negative definiteness forces $q_i \ge \frac{k}{4}$ on reducible twisted factors ($i \in \{A, B, C\}$) and $q_D \ge 0$, yielding $u \le -\ell - \frac{k}{4} - |J|\frac{k}{4}$ for $k \in \{1, 2, 3\}$. When $J \neq \varnothing$, the fixed spinor multiplicity drops to $r \le 4$ and $\operatorname{ind}_H \le 1 - 2\ell - \frac{5k}{2} < 0$; when $J = \varnothing$, the $9$-dimensional group $K_{ABC} = \mathrm{SU}(2)^3$ acts locally freely on the exact $H$-stratum and centralizes $H$, cutting the effective index to $\le 1 - 9 = -8 < 0$.
+\item \emph{Exact bare $\overline{\mathbb{CP}}^2$ framed Euler count $\pm 6$ (Section~\ref{sec:cp2bar}):} On reversed Fubini--Study $\overline{\mathbb{CP}}^2$ grafted to round positive-scalar-curvature caps with $R_g > 0$ and $R_g/3 - 2W_g^+ > 0$, the bare framed moduli space at $\beta_1 = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, 0)$ is $(S^2)^3$. The $\mathrm{Spin}^c$ Dirac operator splits into eight weights $(\pm 1 \pm 1 \pm 1)e$: six have index $0$ (trivial kernel and cokernel by Lichnerowicz), while $(+,+,+)$ and $(-,-,-)$ pair under the real structure $\mathcal{J}$ to $\mathcal{L}_{\mathbb{R}} \otimes_{\mathbb{R}} \mathbb{R}^3_D$ with $c_1(\mathcal{L}) = \pm h_1 \pm h_2 \pm h_3$ and Euler count $\int_{(S^2)^3} c_1(\mathcal{L})^3 = \pm 6$, multiplying across $k$ copies of $\overline{\mathbb{CP}}^2$ to $|P_{k, n}(1)| = 6^k |\eta_{B_n} \nu(E)| > 0$.
+\end{enumerate}
+
+\subsection{Airy monopole inputs from \texorpdfstring{\cite{OAI-D, OAI-E}}{[OAI-D, OAI-E]}}\label{sec:premises}
+
+Our gauge-theoretic arguments build on the Airy nonabelian monopole theory developed in~\cite{OAI-D, OAI-E}. For convenient reference, we summarize the exact results from~\cite{OAI-D, OAI-E} used below; Table~\ref{tab:transfer} records where each input enters and where it is replaced by a new non-spin argument in Sections~\ref{sec:twists}--\ref{sec:connected-sum}.
+
+\begin{theorem}[Airy monopole system and current algebra;~\cite{OAI-D}]\label{thm:oai-d}
+The following results hold in~\cite{OAI-D}:
+\begin{enumerate}
+\item \textup{(Sharp moment inequality,~\cite[\S\S 2--3, Theorem~3.1]{OAI-D})} For $G = \mathrm{SU}(2)_A \times \mathrm{SU}(2)_B \times \mathrm{SU}(2)_C \times \mathrm{SU}(2)_D$ acting on $W = (U_A \otimes_{\mathbb{C}} U_B \otimes_{\mathbb{C}} U_C) \otimes_{\mathbb{R}} \mathbb{R}^3_D$ with coroot-normalized inner product $\langle \xi, \eta \rangle = -\frac{1}{2}\operatorname{tr}_{\mathbb{C}^2}(\xi\eta)$ and quadratic moment $\langle \mu(\psi), u \otimes \xi \rangle = \frac{1}{4}\operatorname{Re}\langle c(u)\xi\psi, \psi \rangle$, every real spinor $\psi$ in the real form of $S^+ \otimes_{\mathbb{C}} W$ satisfies $|\mu(\psi)|^2 \ge |\psi|^4 / 24$.
+\item \textup{(Punctured local analysis, spin stabilizer control, and current algebra,~\cite[\S\S 5--11]{OAI-D})} On twice-punctured odd-$H_1$ rational homology four-spheres carrying $D_A \psi + B\psi = 0$, $F_A^+ = f\mu(\psi)$ \textup{(}with smooth compactly supported $f \ge 0$, smooth compactly supported real-linear gauge-equivariant zeroth-order bundle map $B$ independent of $A$, and uniform positive-scalar zero-set neighborhoods along paths as in~\cite[\S 5.1]{OAI-D}\textup{)}, we have cleanness and degree preservation upon puncturing~\cite[Proposition~5.1]{OAI-D}, bubble-tree compactifications and local finite-dimensional Fredholm reductions with corners~\cite[Lemma~6.1]{OAI-D}, coherent determinant-line orientation transfer across balls and cylindrical gluings~\cite[Lemma~7.1]{OAI-D}, coherent equivariant stabilizations~\cite[Lemma~8.1]{OAI-D}, spin-case stabilizer control and relative local perturbation theory~\cite[\S 9, Lemma~9.1]{OAI-D}, integration currents obeying $d\mathcal{B} = \mathcal{B}^2$, $d\Phi = \mathcal{B}\Phi - \Phi\mathcal{B}$, $d\mathcal{H} = \Phi_{\mathrm{end}} - \Phi_{\mathrm{start}} + \mathcal{B}\mathcal{H} + \mathcal{H}\mathcal{B}$~\cite[Proposition~10.2]{OAI-D}, equivariant cohomology evaluation, tag-forgetting vanishing, and factor-eight clean-endpoint normalization~\cite[Lemma~11.1, Remark~11.2, \S 12]{OAI-D}, and multiplicative classes $C = [U^{-1}\Phi U]$ on finite connected-sum diagrams~\cite[Proposition~11.3]{OAI-D}.
+\item \textup{(Spin homotopy-sphere tag forgetting and cyclic PSC factor,~\cite[\S\S 12.1, 12.3]{OAI-D})} For any spin homotopy four-sphere $Z$ in a finite diagram, the tag-forgotten class satisfies $\overline{C}_{Z, q} = 0$ whenever $q$ has a negative coordinate, and one can arrange $\overline{C}_{Z, 0} = 1$~\cite[Lemma~12.1]{OAI-D}. For any odd $n \ge 1$, the spun lens space $B_n$ admits a positive-scalar-curvature metric with cylindrical ends whose ordinary framed flat Airy degree at charge $(0, 0, 0, 0)$ is an odd integer $\eta_{B_n}$~\cite[\S 12.3]{OAI-D}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Calibrated exotic homotopy four-sphere;~\cite{OAI-E}]\label{thm:oai-e}
+By~\cite[Theorems~4.1 and~10.3]{OAI-E}, there exists an oriented smooth homotopy four-sphere $E$ admitting a clean endpoint \textup{(}a smooth metric and smooth gauge-equivariant zeroth-order linear modification of $D_A$ with unchanged curvature equation $F_A^+ = \mu(\psi)$\textup{)} for which the moduli space at charge $q_* = (-1, -1, -1, 0)$ is compact with trivial effective stabilizers, its oriented Fredholm degree $\nu(E) \in \mathbb{Z}$ satisfies $\nu(E) \equiv \pm 1 \pmod{3}$ \textup{(}in particular, $\nu(E) \neq 0$\textup{)}, and at every charge $q \le q_*$ with $q \neq q_*$ the moduli space is empty.
+\end{theorem}
+
+All extensions to non-spin negative-definite four-manifolds $M_k = k\overline{\mathbb{CP}}^2$ ($k \in \{1, 2, 3\}$)---the combined structure group $\widehat{K}$ (Section~\ref{sec:twists}), non-spin gauge-invariant orientability and signed orientation propagation (Section~\ref{sec:signs}), complete marked stabilizer elimination replacing~\cite[Lemma~9.1]{OAI-D} (Section~\ref{sec:stab}), round-cap interpolation preserving $R_g > 0$ and $R_g/3 - 2W_g^+ > 0$ with bare $\overline{\mathbb{CP}}^2$ framed Euler count $\pm 6$ (Section~\ref{sec:cp2bar}), and connected-sum polynomiality, $P_{k, n}(m)^2$ all-pairs nondiffeomorphism, explicit Yamabe curvature bounds, and $H_g$ surgery extensions (Section~\ref{sec:connected-sum})---are proved in full below. Table~\ref{tab:transfer} summarizes every upstream input and its non-spin replacement.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Summary of Airy monopole inputs from~\cite{OAI-D, OAI-E} and their non-spin replacements or usage in Sections~\ref{sec:twists}--\ref{sec:connected-sum}.}
+\label{tab:transfer}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Upstream item & Original setting & Non-spin replacement or usage ($k \in \{1, 2, 3\}$) \\
+\midrule
+\cite[Thm.~3.1]{OAI-D} & Pointwise real spinor moment & Unchanged local representation (\S\ref{sec:eq-index}, Thm.~\ref{thm:yamabe}) \\
+\addlinespace[3pt]
+\cite[Prop.~5.1, \S\S 5--8]{OAI-D} & Spin odd-$H_1$ $\mathbb{Q}HS^4$ & Transferred to $\widehat{K}$-structures via Lem.~\ref{lem:framed-red} \\
+\addlinespace[3pt]
+\cite[\S 2.3, Lem.~7.1]{OAI-D} & Spin odd-$H_1$ $\mathbb{Q}HS^4$ & Replaced by $H^3$ lift and signed word orientations (Lems.~\ref{lem:gauge-orient}--\ref{lem:orient-comp}) \\
+\addlinespace[3pt]
+\cite[\S 9, Lem.~9.1]{OAI-D} & Spin odd-$H_1$ $\mathbb{Q}HS^4$ & Replaced by marked stabilizer theorem (Lem.~\ref{lem:fixed-sym}, Thm.~\ref{thm:marked-stab}) \\
+\addlinespace[3pt]
+\cite[Lem.~10.1, Prop.~10.2]{OAI-D} & Global $G$-bundle & Non-spin $\widehat{K}$-frame transport and current identities (\S\ref{sec:cs-law}) \\
+\addlinespace[3pt]
+\cite[Lem.~11.1, Prop.~11.3]{OAI-D} & Equivariant $G$-currents & Unchanged $G$-torsor ends and finite truncation (\S\ref{sec:cs-law}) \\
+\addlinespace[3pt]
+\cite[Lem.~12.1]{OAI-D} & Spin homotopy four-spheres & Applied \emph{exclusively} to spin homotopy four-spheres (Prop.~\ref{prop:fin-diff}) \\
+\addlinespace[3pt]
+\cite[Prop.~12.2, \S\S 12.3--12.4]{OAI-D} & Spin odd-$H_1$ $\mathbb{Q}HS^4$ & Adapted to $t_k$, bare $\overline{\mathbb{CP}}^2$ count $\pm 6$, and $P_{k, n}^2$ (\S\S\ref{sec:cp2bar}--\ref{sec:poly}) \\
+\addlinespace[3pt]
+\cite[Thms.~4.1 and~10.3]{OAI-E} & Calibrated homotopy sphere $E$ & Used verbatim as spin clean-endpoint factor (Prop.~\ref{prop:m01}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The three equal twists}\label{sec:twists}
+
+We work in the negative-definite orientation. Throughout Sections~\ref{sec:twists}--\ref{sec:cp2bar}, let $X$ be a closed connected oriented smooth four-manifold with $H_1(X; \mathbb{Z})$ finite of odd order and free intersection lattice $\langle -1 \rangle^{\oplus k}$, $0 \le k \le 3$. All intermediate connected sums used below satisfy these hypotheses; the free handles $H_g$ are added in Section~\ref{sec:hg} only after the gauge-theoretic argument.
+
+\subsection{Bundles, gauge group, and end frames}\label{sec:bundles}
+
+Write $G = \prod_{i \in \{A, B, C, D\}} \mathrm{SU}(2)_i$, and let $z = (-1, -1, -1, +1) \in G$. Define
+\begin{equation}\label{eq:Khat}
+\widehat{K} \;:=\; \bigl(\mathrm{Spin}(4) \times G\bigr) / \langle (-1, z) \rangle.
+\end{equation}
+Here $-1$ is the nonidentity element over the identity in $\mathrm{SO}(4)$. The kernel of $\widehat{K} \to \mathrm{SO}(4)$ is $G$, embedded via $g \mapsto [1, g]$. A \emph{$\widehat{K}$-structure} on $X$ is a principal $\widehat{K}$-bundle with its quotient by $G$ identified with the oriented orthonormal frame bundle of $TX$. A connection over the Levi-Civita connection amounts to three $\mathrm{SO}(3)$ connections and one $\mathrm{SU}(2)$ connection.
+
+\begin{lemma}[Existence, uniqueness, and affine charge lattices]\label{lem:bundles}
+Given three $\mathrm{SO}(3)$ bundles $P_A, P_B, P_C$ and an $\mathrm{SU}(2)$ bundle $P_D$ on $X$, a $\widehat{K}$-structure inducing these bundles exists if and only if
+\begin{equation}\label{eq:w2-equal}
+w_2(P_A) \;=\; w_2(P_B) \;=\; w_2(P_C) \;=\; w_2(TX).
+\end{equation}
+The lift with the projections specified is then unique up to isomorphism. Its charges, which classify the $\widehat{K}$-structures over the tangent frame bundle, range independently over
+\[
+q_i \;=\; -\frac{1}{4}\langle p_1(P_i), [X] \rangle \;\in\; \frac{k}{4} + \mathbb{Z} \quad (i = A, B, C), \qquad q_D \;=\; \langle c_2(P_D), [X] \rangle \;\in\; \mathbb{Z}.
+\]
+\end{lemma}
+
+\begin{proof}
+Lift the four orthogonal transition functions locally to the respective double covers. Their sign cocycles represent the four second Stiefel--Whitney classes. The obstruction to~\eqref{eq:Khat} is their image modulo the diagonal sign. The coefficient sequence splits as a sequence of $\mathbb{F}_2$-vector spaces, giving~\eqref{eq:w2-equal}. The lifting ambiguity belongs to $H^1(X; (\mathbb{Z}/2)^3) = 0$; the same vanishing lifts bundle isomorphisms covering a given identification of projected data.
+
+Since odd torsion in $H^2(X; \mathbb{Z})$ vanishes modulo $2$ and modulo $4$, the universal coefficient theorem and Poincar\'e duality imply that the mod-$2$ reductions of an integral diagonal basis of the free lattice form a basis of $H^2(X; \mathbb{F}_2)$. By Wu's formula, the sum of its integral lifts is a characteristic lift $c$ of $w_2(TX)$ with $c^2[X] = -k$. The Dold--Whitney classification~\cite{DW59} of oriented three-plane bundles gives precisely $p_1(P_i) \equiv c^2 \pmod{4}$. Equivalently, one may take rank-two unitary lifts of determinant $L$ with $c_1(L) = c$, having adjoint Pontryagin class $c^2 - 4 c_2$. The fourth factor is classified by its second Chern class.
+\end{proof}
+
+The gauge group consists of sections of the group bundle with fiber $G$ given by conjugation in $\widehat{K}$. Let $U_i$ be the defining doublet of $\mathrm{SU}(2)_i$ and $V_D = \mathbb{R}^3_D$ the real adjoint representation of $\mathrm{SU}(2)_D$. Put
+\[
+W \;:=\; \bigl(U_A \otimes_{\mathbb{C}} U_B \otimes_{\mathbb{C}} U_C\bigr) \otimes_{\mathbb{R}} V_D,
+\]
+which is quaternionic of complex dimension $24$. In each half-spin representation $S^\pm$, the tensor $S^\pm \otimes_{\mathbb{C}} W$ carries a real form given by the tensor product of the two quaternionic structures. The generator $(-1, z)$ in~\eqref{eq:Khat} acts trivially on this tensor, so the real spinor bundles and Clifford action exist globally even though individual doublet bundles need not exist. On connections and spinors, the ineffective gauge group consists of the eight constant central signs with $\epsilon_A \epsilon_B \epsilon_C = 1$.
+
+At a cylindrical end, fix the tangent frame in the completion coordinates; its preimage is a $G$-torsor. One incoming frame kills all gauge automorphisms of a solution by parallel transport. Changes of incoming frame retain the full $G$-action (including the eight ineffective signs). Outgoing frames are taken before dividing by changes of outgoing frame, whereas at a moving point we use the full $\widehat{K}$-torsor.
+
+\subsection{Equations and index}\label{sec:eq-index}
+
+We adopt the normalizations of~\cite[\S 2]{OAI-D}. With invariant metric $-\frac{1}{2}\operatorname{tr}_{\mathbb{C}^2}(\xi\eta)$ on each Lie algebra, define the moment by
+\[
+\langle \mu(\psi), u \otimes \xi \rangle \;=\; \frac{1}{4}\operatorname{Re}\langle c(u)\xi\psi, \psi \rangle \qquad (u \in \Lambda^+).
+\]
+Writing $A$ for the connection, the equations on a punctured problem are
+\begin{equation}\label{eq:airy}
+D_{A}\psi + B\psi \;=\; 0, \qquad F_{A}^+ \;=\; f\mu(\psi),
+\end{equation}
+where $B$ is a smooth real-linear gauge-equivariant zeroth-order bundle map on spinors, independent of $A$, and on a punctured problem both $f \ge 0$ and $B$ are compactly supported on the main piece (with uniform positive-scalar zero-set neighborhoods along paths as in~\cite[\S 5.1]{OAI-D}). On the closed ordinary problem, $B = 0$ and $f = 1$. Because the local Clifford and Lie algebra representations are unchanged, Theorem~\ref{thm:oai-d}(1) (\cite[Theorem~3.1]{OAI-D}) gives $|\mu(\psi)|^2 \ge |\psi|^4/24$, and the curvature term paired with $\psi$ in the Dirac square is $4\langle F_{A}^+, \mu(\psi) \rangle$. Chern--Weil theory gives
+\begin{equation}\label{eq:cw}
+\|F_i^+\|_2^2 - \|F_i^-\|_2^2 \;=\; -4\pi^2 q_i \qquad (i \in \{A, B, C, D\}),
+\end{equation}
+including in the first three factors by the trace identity for the adjoint representation.
+
+\begin{lemma}[Framed and unframed Fredholm index]\label{lem:index}
+The framed index and unframed index of the triple-twist equations~\eqref{eq:airy} on $X$ are
+\begin{equation}\label{eq:index}
+I_k(q) \;=\; 3k - 4(q_A + q_B + q_C) - 24 q_D, \qquad d_k(q) \;=\; I_k(q) - 12.
+\end{equation}
+In particular, with $\beta_k := (\frac{k}{4}, \frac{k}{4}, \frac{k}{4}, 0)$ and $t_k := \beta_k + (-1, -1, -1, 0)$, one has $I_k(\beta_k) = 0$ and $I_k(t_k) = 12$ \textup{(}so $d_k(t_k) = 0$\textup{)}. The framed index is even and additive under connected sum.
+\end{lemma}
+
+\begin{proof}
+The four anti-self-duality symbols contribute $\sum_i (8q_i - 3)$ since $b_1 = b_2^+ = 0$. The real Dirac index equals the complex index of its complexification. Choose a $\mathrm{Spin}^c$ structure of determinant $L$ with $c_1(L) = c$ and rank-two lifts $E_i$ of determinant $L$ as in Lemma~\ref{lem:bundles}. The complexified spinors are the $\mathrm{Spin}^c$ spinors tensored by $E_A \otimes E_B \otimes E_C \otimes L^{-2} \otimes (V_D)_{\mathbb{C}}$ (the four local square-root factors of $L$ cancel $L^{-2}$, agreeing with Lemma~\ref{lem:bundles}). In the Atiyah--Singer integrand, each $e^{-c/2}\operatorname{ch}(E_i)$ has rank $2$, zero degree-$2$ part, and degree-$4$ integral $-q_i$; the adjoint factor $(V_D)_{\mathbb{C}}$ has rank $3$ and degree-$4$ integral $-4q_D$; and $\int_X \widehat{A}_4 = -\operatorname{sign}(X)/8 = k/8$. The Dirac index is therefore $3k - 12(q_A + q_B + q_C) - 32 q_D$. Adding the ASD indices and twelve frame directions gives~\eqref{eq:index}. Substituting the affine charge lattices proves evenness.
+\end{proof}
+
+\subsection{Transfer of the local analysis}\label{sec:transfer}
+
+We spell out precisely how~\cite[\S\S 5--8]{OAI-D} transfers to $\widehat{K}$-structures. The global theorem of~\cite{OAI-D} for rational homology spheres gives no invariant for $k > 0$ by itself; we use its local boundary-value estimates, compactness, and stabilization constructions, while replacing the global orientation and stabilizer arguments in Sections~\ref{sec:signs}--\ref{sec:stab}.
+
+\begin{lemma}[Framed reductions for $\widehat{K}$-structures]\label{lem:framed-red}
+Take a finite diagram of the twice-punctured problems, paths, stretches, and weighted marks of~\cite[\S 5]{OAI-D} on the above manifolds, with fixed upper charge bounds and affine charges from Lemma~\ref{lem:bundles}. The compactifications and local stabilized charts of~\cite[\S\S 5--6]{OAI-D} and the relative auxiliary bundles and connections of~\cite[Lemma~8.1]{OAI-D} apply with framed main index $I_k(q)$, incoming and outgoing end groups $G$, and point attachment group $\widehat{K}$. A closed problem with no solutions at any $q \le t_k$ can be punctured with the same emptiness. Here and below, inequalities of charge vectors are componentwise.
+\end{lemma}
+
+\begin{proof}
+We verify each point where the topology of the main piece could enter.
+
+\emph{Ends and bounds.} Trivialize on two coordinate balls with a choice of lift on each. Set $f = B = 0$ on the round cylindrical ends, and take compactly supported $f \ge 0$ and real-linear $B$ on the main piece with $R > 0$ and $B = 0$ on a uniform neighborhood of $\{f = 0\}$ (including along paths,~\cite[\S 5.1]{OAI-D}). The conformal weights of $\psi, B, f$ are $-3/2, -1, 1$ by~\eqref{eq:airy}, so end removability in~\cite[\S 5.1]{OAI-D} produces the completed bundle and frame. Changing a spin lift in a ball is absorbed by $z$; local constant frame changes extend to gauge transformations equal to the identity outside a larger ball since $G$ is connected; end identifications along a path match by isotoping the balls and lifting via Lemma~\ref{lem:bundles}.
+
+The maximum principle of~\cite[\S 5.2]{OAI-D} uses the pointwise Dirac square on these same representations: at a nonzero maximum outside the positive-scalar neighborhood, $4f|\mu|^2$ controls the bounded zeroth-order error and $O(|\nabla\psi||\psi|)$ after absorption into $|\nabla\psi|^2$, while positivity excludes maxima inside the neighborhood. Since $\operatorname{supp}(f)$ has bounded volume in a stretch,~\eqref{eq:cw} gives separate lower bounds on all charges; upper bounds then bound total curvature energy, leaving finitely many possible charges.
+
+For the empty endpoint assertion, flatten the metric and cut off $B$ on balls of shrinking radius $\delta$ as in~\cite[Proposition~5.1]{OAI-D}, cutting $f$ down to zero inside the flat region where $B = 0$ and conformally opening the punctures. On the compact completion, the integrated Dirac square bounds $\|\nabla\psi\|_2$ and the exterior $L^4$ norm by absorption into the quartic term where $f = 1$; Kato and Sobolev give a global $L^4$ bound. The cutoff derivative of size $O(\delta^{-1})$ on volume $O(\delta^4)$ has uniformly bounded $L^3$ norm, so the scalar iteration for $|\psi|^2$ gives a uniform supremum bound. Solutions at $q \le t_k$ along a sequence would yield a fixed-charge subsequence; local Coulomb compactness and removal of finitely many concentration points (all cutoff and concentration balls carry lifts, rescaled self-dual curvature loses no energy, and lost charges are nonnegative by~\eqref{eq:cw}) would produce a solution of the original closed equations at charge $\le t_k$, contradicting emptiness.
+
+\emph{Broken configurations.} Off the concentration balls, converging local gauges glue with the same central quotient~\eqref{eq:Khat}. Extending across a ball changes no degree-$2$ obstruction, and changing clutching shifts the charge by $\pi_3(G) = \mathbb{Z}^4$. Each cylindrical or Euclidean bubble completes on $S^4$ with nonnegative integral charges by the ASD equation, and nontrivial ones cost at least $1$ unit of total charge. Thus the energy and ghost bounds, frame convergence, and tree compactness of~\cite[\S\S 5.4--5.5]{OAI-D} use the same local estimates and finite weight set. Since $w_2(TX)$ restricts on either side of a separating neck to that of the capped piece, charge sums and bundle matching agree with Lemma~\ref{lem:bundles} at through breaks as well.
+
+At a mark, start on a local lift with the $\mathrm{Spin}(4) \times G$ action on the incoming-framed Euclidean insertion. Negating the spin axes negates only the spinor; changing the incoming frame by $z$ is represented modulo gauge by the constant central gauge change that also negates the spinor. Their simultaneous action fixes the framed field, source, and combined frames at descendant marks (including for nonzero stabilized spinors). Hence the action factors through $\widehat{K}$ and associated insertion bundles are defined without separate lift choices, with iterated associations agreeing by equivariance.
+
+\emph{Charts and auxiliary data.} In the mixed trace construction of~\cite[Lemma~6.1]{OAI-D}, every neck lies in a ball or product with $S^3$, where the trace equation, flat model, half-cylinder inverses, and joint inverse-length derivative estimates match the lifted ones, and lift changes act by the isometries above. On the remaining compact domains, the gauge slice and elliptic estimates use the global adjoint and real spinor bundles; parallel gauge transformations fixing the incoming frame are trivial successively on each component, and thick columns span the cokernel by local interior unique continuation. Matching traces at a broken neck retains one common frame. On a main vertex, completion gives~\eqref{eq:index}, with $4$ extra dimensions per mark and $1$ per path parameter; cylinders and insertions have $k = 0$ and subtract $1$ and $5$ dimensions respectively, so index additivity preserves codimension-$1$ faces.
+
+In the collar retractions of~\cite[\S 8]{OAI-D}, cut fields and normalize axes in local lifts (equivariance identifies lift changes); connections at marks are principal $\widehat{K}$-connections via horizontal association on faces. Choosing the insertion data of~\cite[Lemma~8.1]{OAI-D} with the $\widehat{K}$-quotient action from the outset (pulling back on spin pieces to admissible $\mathrm{Spin}(4) \times G$ data and doubling new auxiliary representations of $\widehat{K}$ for even rank and orientation) preserves face splittings, intersecting-collar retractions, and the uniform small-radius construction on a finite diagram.
+\end{proof}
+
+\section{Determinant lines and signs}\label{sec:signs}
+
+\subsection{Gauge invariance}\label{sec:gauge-orient}
+
+\begin{lemma}[Gauge-invariant orientation of the determinant line]\label{lem:gauge-orient}
+The real determinant line of the gauge-fixed operator on $X$ admits a gauge-invariant orientation at each admissible charge.
+\end{lemma}
+
+\begin{proof}
+The affine space of connections and spinors is contractible, so the sign of a gauge transformation depends only on its component and is multiplicative. Scaling zeroth-order terms to zero separates the ASD and real Dirac symbols.
+
+Remove an open ball $\mathring{B}^4 \subset X$. On the resulting $3$-dimensional homotopy type, a gauge transformation is a section (with identity reference section) of a $G$-bundle; no trivialization of the three adjoint bundles is needed. Because $G$ is $2$-connected and inner conjugation acts trivially on $\pi_3(G)$, the sole difference obstruction to the identity lies in $H^3(X \setminus \mathring{B}^4; \mathbb{Z}^4)$, which is additive under multiplication (seen on each contractible $3$-cell after homotoping the sections to the identity section on the $2$-skeleton). Restriction from $H^3(X; \mathbb{Z}) \cong H_1(X; \mathbb{Z})$ is an isomorphism by the pair sequence and Poincar\'e duality. Raising the gauge transformation to the odd integer $|H_1(X; \mathbb{Z})|$ annihilates this obstruction while preserving its orientation sign; extending the homotopy across a collar reduces to a transformation supported in the ball.
+
+For the ASD symbol, adding the operator on a trivial real $3$-plane with identity action yields an orthogonal transformation on each rank-$6$ coefficient bundle homotopic to the identity relative to the boundary, since $\pi_4(\mathrm{SO}(6)) = 0$; the affine space of orthogonal connections gives sign $+1$. For the Dirac symbol, use the homomorphism
+\[
+\widehat{K} \;\longrightarrow\; \bigl(\mathrm{Spin}(4) \times \mathrm{Sp}(W)\bigr) / \langle (-1, -1) \rangle,
+\]
+where $z$ acts by $-1$ on $W$, supplying an enlarged bundle over all of $X$ for the ball homotopy. As in~\cite[\S 2.3]{OAI-D}, the induced maps on $\pi_3$ into $\mathrm{Sp}(W)$ have multipliers $12, 12, 12, 32$ by the defining and adjoint indices. Because $\mathrm{Sp}(W)$ is a Lie group, precomposing with the generator of $\pi_4(S^3)$ is additive on $\pi_3(\mathrm{Sp}(W))$ and reduces these multipliers modulo $2$ on $\pi_4$ (since the first symplectic block induces isomorphisms in degrees $3$ and $4$), so the ball transformation in $\mathrm{Sp}(W)$ is null-homotopic relative to the boundary. The affine space of connections over the fixed Levi-Civita connection in the enlarged bundle gives sign $+1$ here as well.
+\end{proof}
+
+\subsection{Multiplication and changes of identification}\label{sec:orient-comp}
+
+We do not need to orient an individual spinor determinant canonically under all diffeomorphisms of a non-spin manifold; we fix a reference orientation on each ordered word and track the single sign induced by any diffeomorphism comparison.
+
+\begin{lemma}[Orientation comparison on ordered words]\label{lem:orient-comp}
+For ordered words in the summands $\overline{\mathbb{CP}}^2$, $B_n$, $S^4$, and any fixed finite collection of oriented smooth homotopy four-spheres $Z_1, \dots, Z_s$ \textup{(}in particular $E$\textup{)}, with at most three projective planes \textup{(}$0 \le k \le 3$\textup{)}, orientations can be chosen at all admissible charges so that every through splitting of a word has the product orientation under the boundary conventions of~\cite[\S\S 7, 10]{OAI-D}, and removing standard $S^4$ letters with standard ball identifications preserves these choices. For any orientation-preserving diffeomorphism between two completed words, the induced comparison sign is independent of the charge.
+\end{lemma}
+
+\begin{proof}
+Write $\mathcal{O}(X, q)$ for the pair of orientations of the framed determinant, using a fixed orientation of $\mathfrak{g}$ to insert and remove frames. The through-neck comparison in~\cite[Lemma~7.1]{OAI-D} defines a product $\mathcal{O}(X, q) \times \mathcal{O}(Y, q') \to \mathcal{O}(X \# Y, q + q')$, odd in each input: take test fields flat with zero spinor on gluing collars, prescribe residuals on thick parts in slices with auxiliary frames, stabilize with thick columns, continue kernel orientations to finite length via Lemma~\ref{lem:framed-red}, and cancel column determinants (extra columns cancel by the kernel exact sequence, so the product applies even for empty solution spaces). Multiple necks give associativity; permutations of framed symbols and frame blocks have even sign by~\eqref{eq:index}; all operations commute with diffeomorphism transport; and isotoping local lifts or gluing identifications preserves the comparison by Lemma~\ref{lem:gauge-orient} and connectedness of $G$. The trivial-connection convention of~\cite{OAI-D} at charge $0$ is used only on spin factors.
+
+Take the multiplicative choices $o_a$ of~\cite[Lemma~7.1]{OAI-D} on $S^4$ at integral charge $a$; in particular $o_0$ is idempotent, so multiplying $\mathcal{O}(X, q)$ by $o_0$ via a standard ball replacement is the identity. Choose one reference orientation at $\beta_1$ on $\overline{\mathbb{CP}}^2$ and use the spin conventions at charge $0$ on the other letters. Multiply these to orient any word at $\beta_k$, and at $\beta_k + a$ multiply by $o_a$ in a ball. Moving the ball along a path and nesting sphere replacements proves the splitting and $S^4$-removal assertions; the stabilized-chart orientation extends from the interior to its faces as in~\cite[\S 7]{OAI-D}, and no multiplication convention on point bubbles is needed.
+
+Finally, transporting the reference orientation at $\beta_k$ under an oriented diffeomorphism gives a well-defined sign by bundle uniqueness (Lemma~\ref{lem:bundles}) and Lemma~\ref{lem:gauge-orient}. Applying the same sphere replacement in corresponding balls on both sides shows by naturality that the sign is unchanged at $\beta_k + a$.
+\end{proof}
+
+In particular, for a fixed sequence of ordered words representing $M \# mE$ (fixed $M$), choosing one comparison diffeomorphism for each diffeomorphic pair $(m, m')$ with $m < m'$ fixes a single sign $s_{mm'} \in \{\pm 1\}$ before making any finite-diagram perturbations, imposing the linear relation
+\begin{equation}\label{eq:signed-rel}
+v_m \;=\; s_{mm'} v_{m'}.
+\end{equation}
+Squaring is applied only after the linear relations have been solved.
+
+\section{Stabilizers on marked components}\label{sec:stab}
+
+\subsection{The fixed symbol}\label{sec:fixed-sym}
+
+For a through problem, write $q$ for the sum of vertex charges excluding the weights of final marks. With $\ell$ final marks of weights $w_j \in \mathbb{Z}_{\ge 0}^4 \setminus \{0\}$, put
+\[
+a(q, \mathbf{w}) \;:=\; \sum_{i} q_i \;+\; \sum_{j=1}^{\ell} \sum_{i} w_{j, i}.
+\]
+Replacing a point subtree by its mark of total weight preserves $a$. Write $H \subset G$ for the stabilizer of a framed configuration under changes of incoming frame, so elements of $H$ are parallel gauge symmetries fixing the spinor (unaffected by adding equivariant sources).
+
+\begin{lemma}[Marked fixed-symbol index bound]\label{lem:fixed-sym}
+On an unbroken main component with $1 \le k \le 3$, assume $a(q, \mathbf{w}) < 0$ and $H$ contains a circle in the fourth factor $\mathrm{SU}(2)_D$ alone. Set
+\[
+J \;:=\; \bigl\{i \in \{A, B, C\} : \operatorname{pr}_i H \text{ is noncentral}\bigr\}, \qquad u \;:=\; \sum_{i \in \{A, B, C\} \setminus J} q_i.
+\]
+Then $q_D \ge 0$ and
+\begin{equation}\label{eq:u-bound}
+u \;\le\; -\ell - \frac{k}{4} - |J|\frac{k}{4}.
+\end{equation}
+The framed index on $H$-fixed vectors, including the positions of the $\ell$ marks and at most one path variable, satisfies
+\begin{equation}\label{eq:ind-H}
+\operatorname{ind}_H \;\le\; \Bigl(8 - \frac{r}{2}\Bigr) u \;+\; \frac{r k}{8} \;+\; 4\ell \;+\; 1,
+\end{equation}
+where $r$ is the complex dimension of the fixed multiplicity space in $W$ in a local frame. One has $r \le 8$, and $r \le 4$ whenever $J \neq \varnothing$.
+\end{lemma}
+
+\begin{proof}
+Evaluating bundle reductions and characteristic pairings on the closed completion $X$ via Lemma~\ref{lem:framed-red}, a parallel symmetry with noncentral projection to an $\mathrm{SU}(2)$ factor fixes an oriented axis in the corresponding adjoint bundle (its nonzero imaginary quaternion part gives a parallel adjoint vector). In each factor $i \in J$, the perpendicular plane is an oriented complex line bundle of Chern class $c_i \equiv w_2(TX) \pmod{2}$. Every free coordinate of $c_i$ is odd, so negative definiteness gives
+\[
+q_i \;=\; -\frac{c_i^2[X]}{4} \;\ge\; \frac{k}{4} \qquad (i \in J).
+\]
+In factor $D$, the doublet splits into two inverse line bundles, giving $q_D \ge 0$ by negative definiteness (without requiring $q_D = 0$). Since $a(q, \mathbf{w}) \in \frac{3k}{4} + \mathbb{Z}$, its largest negative value for $k \in \{1, 2, 3\}$ is $-\frac{k}{4}$, and each mark contributes at least $1$, proving~\eqref{eq:u-bound}.
+
+Because the gauge, deformation, and equation bundles carry parallel $H$-actions, restricting to $H$-invariants is a symbol calculation on fixed bundles (unaffected by compact lower-order terms). For central projections, the full ASD coefficient bundle survives; for noncentral projections, the fixed adjoint bundle has rank $0$ or $1$ and zero rational first Pontryagin class. Since $1 - b_1 + b_2^+ = 1$, the constant ASD index term is minus the sum of ranks, i.e., $-\dim \mathfrak{g}^H$, canceling the incoming frame exactly and leaving $8u$ from the framed ASD part.
+
+The circle in $\mathrm{SU}(2)_D$ leaves a single fixed line in $(V_D)_{\mathbb{C}}$; if $r = 0$ the bound is trivial, and otherwise any element of $H$ preserving a nonzero invariant must preserve this line, forcing $r \le 8$. If $i \in J$, choose an element of $H$ with two distinct eigenvalues on $U_i$ and diagonalize it on the remaining factors of the circle-fixed subspace; for each of their four eigenvectors, at most one of the two eigenvalues on $U_i$ yields product $1$, giving $r \le 4$.
+
+For the fixed Dirac index, the invariant multiplicity subspace is parallel in local lifts with well-defined rank $r$ and Chern character forms (the spin sign cancels in the real fixed Dirac bundle; complexification commutes with taking invariants). Each factor $i \in \{A, B, C\} \setminus J$ acts by the full doublet on an independent tensor factor, contributing $-(r/2) q_i$ in degree $4$ with no mixed trace terms; factor $D$ acts trivially on the fixed axis. In each factor $i \in J$, $q_i \in \frac{k}{4} + \mathbb{Z}$ is nonzero for $k \in \{1, 2, 3\}$, so $F_i \not\equiv 0$ and the centralizing algebra is the line of a parallel unit adjoint vector; hence the projected symmetries lie in its maximal torus and act with parallel joint weights. The remaining degree-$4$ integral is therefore a sum with multiplicities of terms
+\[
+\frac{1}{2}\Bigl(\sum_{i \in J} \epsilon_i \frac{c_i}{2}\Bigr)^2[X] \;\le\; 0 \qquad (\epsilon_i = \pm 1),
+\]
+using only rational curvature classes. Together with the degree-$0$ $\widehat{A}$-contribution $rk/8$, the fixed Dirac index is at most $rk/8 - (r/2)u$. Adding $4\ell$ mark positions and at most $1$ path variable gives~\eqref{eq:ind-H}.
+\end{proof}
+
+\subsection{Removing the forbidden strata}\label{sec:remove-stab}
+
+\begin{theorem}[Marked stabilizer elimination]\label{thm:marked-stab}
+In the finite diagrams of Lemma~\ref{lem:framed-red}, one can make arbitrarily small equivariant perturbations supported on thick parts, compatible on faces, so that every through tree satisfies both conditions:
+\begin{enumerate}
+\item If $q_i < 0$ \textup{(}$i \in \{A, B, C\}$\textup{)}, the stabilizer projects to a finite group in factor $i$.
+\item If $a(q, \mathbf{w}) < 0$, the stabilizer's intersection with $\mathrm{SU}(2)_D$ is finite.
+\end{enumerate}
+Moreover, any open and closed part of a compact interior solution set satisfying \textup{(1)--(2)} and disjoint from the boundary can be protected.
+\end{theorem}
+
+\begin{proof}
+For (1), the line reduction in Lemma~\ref{lem:fixed-sym} rules out any noncentral projection on a main component with $q_i < 0$ (and~\cite[Lemma~9.1]{OAI-D} covers $k = 0$). On a tree, $q_i < 0$ requires a main component with $q_i < 0$; through frames propagate automorphisms by conjugation (preserving centrality), cylinder translations cannot fix nontrivial finite positive energy densities, and stable marked ghosts have no translation symmetry, while gauge automorphisms fix distinct attachment sites.
+
+For (2), collapse point insertions to weighted marks. At a through break some main component has negative augmented sum, and conjugation preserves $\mathrm{SU}(2)_D$ alone; working in face order, it suffices to remove stabilizers containing a circle in $\mathrm{SU}(2)_D$ on unbroken interiors (a closed condition by compactness). The case $k = 0$ is~\cite[Lemma~9.1]{OAI-D}. For $1 \le k \le 3$:
+\begin{itemize}
+\item If $J \neq \varnothing$, then $r \le 4$ and $u \le -\ell - \frac{k}{4} - |J|\frac{k}{4} \le -\ell - \frac{k}{2}$, so~\eqref{eq:u-bound}--\eqref{eq:ind-H} (with coefficient $\frac{k}{8} - \frac{u}{2} > 0$ on $r$) give
+\[
+\operatorname{ind}_H \;\le\; 6u + \frac{k}{2} + 4\ell + 1 \;\le\; 1 - 2\ell - \frac{5k}{2} \;<\; 0.
+\]
+\item If $J = \varnothing$, then~\eqref{eq:u-bound}--\eqref{eq:ind-H} (again since $\frac{k}{8} - \frac{u}{2} > 0$ and $r \le 8$) give only $\operatorname{ind}_H \le 4u + k + 4\ell + 1 \le 1$. However, the $9$-dimensional group $K_{ABC} := \mathrm{SU}(2)_A \times \mathrm{SU}(2)_B \times \mathrm{SU}(2)_C$ centralizes $H$ and acts with finite stabilizer on the exact $H$-stratum (since every projection $\operatorname{pr}_i H$ is central for $i \in \{A, B, C\}$). Hence $9$ dimensions of the fixed problem are $K_{ABC}$-orbit directions, even at fixed perturbation parameters.
+\end{itemize}
+
+To execute transversality with this dimension drop (summarized in Figure~\ref{fig:stab-cube}(a)), order forbidden stabilizer types by reverse inclusion up to conjugacy (there are finitely many: holonomies and transported spinor vectors lie in fixed finite-dimensional linear $G$-representations $V$, and the pointwise stabilizer of any subset equals the stabilizer of a basis of its span in $V^{\oplus \dim V}$, which has finitely many conjugacy classes of stabilizers by Mostow--Palais). For a maximal remaining type $H$, every zero on the compact $H$-fixed locus has exact stabilizer $H$ and lies off the boundary and protected pieces. Averaging thick-column variations over $H$ and extending equivariantly around the $G$-orbit yields finitely many $G$-invariant parameter directions $\mathbb{R}^N$ spanning the fixed cokernel, cutting out a transverse universal zero manifold of local dimension $N + \operatorname{ind}_H$ in the exact $H$-stratum. When $J \neq \varnothing$, projection to $\mathbb{R}^N$ has image of measure zero since $\operatorname{ind}_H < 0$; when $J = \varnothing$, its differential has kernel of dimension at least $9$ along $K_{ABC}$-orbits, so local slices to the $K_{ABC}$-action have dimension at most $N + 1 - 9 = N - 8 < N$ and countably many charts cover the stratum. In both cases, arbitrarily small parameters eliminate $H$ and all its conjugates while keeping previously eliminated strictly larger types empty by compactness and upper semicontinuity of stabilizers. Extending variations across later problems via~\cite[Lemma~8.1]{OAI-D} with the compact groups of Lemma~\ref{lem:framed-red} and compactness/recentering as in~\cite[\S 9]{OAI-D} completes the induction in finitely many steps.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+{\footnotesize\textbf{(a)} Marked stabilizer elimination (Theorem~\ref{thm:marked-stab})}\\[3pt]
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.88\textwidth,
+  height=5.5cm,
+  xmin=-0.25, xmax=3.35,
+  ymin=-14.2, ymax=3.8,
+  xtick={0, 1, 2, 3},
+  ytick={-12, -10, -8, -6, -4, -2, 0, 2},
+  xlabel={Number of final marks $\ell$},
+  ylabel={Effective stabilizer\\index ceiling},
+  ylabel style={align=center},
+  label style={font=\footnotesize\bfseries},
+  tick label style={font=\scriptsize},
+  grid=major,
+  grid style={black!10},
+  legend style={at={(0.5,1.04)}, anchor=south, font=\scriptsize, fill=white, draw=black!35, cells={anchor=west}, inner sep=2.2pt, legend columns=2, column sep=8pt},
+  clip=false,
+]
+  \fill[holdsK!8] (axis cs:-0.25, -14.2) rectangle (axis cs:3.35, 0);
+  \fill[failsK!7] (axis cs:-0.25, 0) rectangle (axis cs:3.35, 3.8);
+
+  \draw[black!80, dashed, line width=1.0pt] (axis cs:-0.25, 0) -- (axis cs:3.35, 0);
+  \node[anchor=east, font=\scriptsize\bfseries, text=failsK!85!black] at (axis cs:3.28, 2.35) {Non-empty possible ($\ge 0$)};
+  \node[anchor=north, font=\scriptsize\bfseries, text=holdsK!80!black] at (axis cs:1.35, -0.30) {Eliminated generically ($< 0$)};
+
+  \addplot[black!60, densely dotted, line width=1.2pt] coordinates {(0, 1) (3, 1)};
+  \addlegendentry{$J{=}\varnothing$ raw: $\operatorname{ind}_H \le 1$}
+
+  \addplot[archBlue, line width=1.5pt, mark=diamond, mark size=3.3pt, mark options={solid, fill=none, line width=1.2pt}] coordinates {(0, -8) (1, -8) (2, -8) (3, -8)};
+  \addlegendentry{$J{=}\varnothing$ slice: $\operatorname{ind}_H - 9 \le -8$}
+
+  \addplot[failsK, line width=1.5pt, mark=*, mark size=1.9pt] coordinates {(0, -1.5) (1, -3.5) (2, -5.5) (3, -7.5)};
+  \addlegendentry{$J{\neq}\varnothing$, $k{=}1$: $1 - 2\ell - 5/2$}
+
+  \addplot[archAmber, dashed, line width=1.5pt, mark=square*, mark size=1.8pt, mark options={solid}] coordinates {(0, -4.0) (1, -6.0) (2, -8.0) (3, -10.0)};
+  \addlegendentry{$J{\neq}\varnothing$, $k{=}2$: $1 - 2\ell - 5$}
+
+  \addplot[archTeal, dashdotted, line width=1.5pt, mark=triangle*, mark size=2.1pt, mark options={solid}] coordinates {(0, -6.5) (1, -8.5) (2, -10.5) (3, -12.5)};
+  \addlegendentry{$J{\neq}\varnothing$, $k{=}3$: $1 - 2\ell - 15/2$}
+
+  \draw[-{Stealth[length=5pt]}, archBlue, line width=1.3pt] (axis cs:2.75, 0.85) -- (axis cs:2.75, -7.75);
+  \node[font=\scriptsize\bfseries, text=archBlue, anchor=east, align=right, fill=white, fill opacity=0.94, text opacity=1, inner sep=1.6pt]
+    at (axis cs:2.66, -3.4) {$K_{ABC} = \mathrm{SU}(2)^3$\\[-1pt]orbit slice ($-9$)};
+\end{axis}
+\end{tikzpicture}
+
+\medskip
+{\footnotesize\textbf{(b)} $\mathrm{Spin}^c$ weight cube on $\overline{\mathbb{CP}}^2$ (Theorem~\ref{thm:euler6})}\\[4pt]
+\begin{tikzpicture}[scale=1.26, >=Stealth]
+  \coordinate (mmm) at (-1.55, -1.45);
+  \coordinate (pmm) at ( 0.85, -1.45);
+  \coordinate (mpm) at (-0.75, -0.70);
+  \coordinate (ppm) at ( 1.65, -0.70);
+  \coordinate (mmp) at (-1.55,  0.65);
+  \coordinate (pmp) at ( 0.85,  0.65);
+  \coordinate (mpp) at (-0.75,  1.40);
+  \coordinate (ppp) at ( 1.65,  1.40);
+
+  \draw[black!35, densely dashed, line width=0.75pt] (mmm) -- (mpm) -- (ppm);
+  \draw[black!35, densely dashed, line width=0.75pt] (mpm) -- (mpp);
+
+  \draw[black!65, line width=0.85pt] (mmm) -- (pmm) -- (ppm) -- (ppp) -- (mpp) -- (mmp) -- cycle;
+  \draw[black!65, line width=0.85pt] (pmm) -- (pmp) -- (ppp);
+  \draw[black!65, line width=0.85pt] (mmp) -- (pmp);
+
+  \draw[archTeal!90, line width=1.35pt, densely dotted] (pmm) -- (ppm) -- (mpm) -- (mpp) -- (mmp) -- (pmp) -- cycle;
+
+  \draw[<->, failsK, line width=1.2pt, bend left=16] (mmm) to (ppp);
+  \node[font=\scriptsize\bfseries, text=failsK, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.4pt] at (0.04, -0.04) {real structure\\[-1.5pt]$\mathcal{J}$};
+
+  \foreach \pt in {pmm, mpm, ppm, mmp, pmp, mpp} {
+    \fill[white] (\pt) circle (3.0pt);
+    \draw[archTeal!90!black, line width=1.05pt] (\pt) circle (3.0pt);
+  }
+  \fill[failsK] (mmm) circle (4.2pt);
+  \draw[black!85, line width=0.65pt] (mmm) circle (4.2pt);
+  \fill[failsK] (ppp) circle (4.2pt);
+  \draw[black!85, line width=0.65pt] (ppp) circle (4.2pt);
+
+  \node[font=\scriptsize\bfseries, text=failsK, anchor=south west] at (1.76, 1.38) {$\sigma_+ = (+,+,+)$};
+  \node[font=\scriptsize, text=failsK!85!black, anchor=west] at (1.80, 1.00) {$\operatorname{ind}_{\mathbb{C}} = -1$};
+  \node[font=\scriptsize\bfseries, text=failsK, anchor=north east] at (-1.62, -1.42) {$\sigma_- = (-,-,-)$};
+  \node[font=\scriptsize, text=failsK!85!black, anchor=north east] at (-1.62, -1.80) {$\operatorname{ind}_{\mathbb{C}} = -1$};
+
+  \node[font=\scriptsize, text=black!80, anchor=east] at (-1.70, 0.72) {$(-,-,+)$};
+  \node[font=\scriptsize, text=black!80, anchor=south] at (-0.75, 1.54) {$(-,+,+)$};
+  \node[font=\scriptsize, text=black!80, anchor=west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.0pt] at (0.98, 0.56) {$(+,-,+)$};
+  \node[font=\scriptsize, text=black!80, anchor=west] at (1.80, -0.70) {$(+,+,-)$};
+  \node[font=\scriptsize, text=black!80, anchor=north west] at (0.90, -1.54) {$(+,-,-)$};
+  \node[font=\scriptsize, text=black!75, anchor=north west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.0pt] at (-0.64, -0.82) {$(-,+,-)$};
+
+  \draw[->, black!60, line width=0.75pt] (-4.15, 0.85) -- (-3.50, 0.85) node[right, font=\scriptsize] {$\sigma_A$};
+  \draw[->, black!60, line width=0.75pt] (-4.15, 0.85) -- (-4.15, 1.50) node[above, font=\scriptsize] {$\sigma_C$};
+  \draw[->, black!60, line width=0.75pt] (-4.15, 0.85) -- (-3.75, 1.18) node[above right, font=\scriptsize, xshift=-2pt, yshift=-2pt] {$\sigma_B$};
+
+  \node[font=\scriptsize, align=center, fill=unknownK!35, draw=black!35, rounded corners=2pt, inner sep=4.0pt] at (0.05, -2.90)
+    {\textbf{6 equatorial mixed weights:} $|\sum\sigma_i|{=}1$, $\operatorname{ind}_{\mathbb{C}}{=}0$ (acyclic)\\[1.5pt]
+     \textbf{Antipodal pair $\sigma_\pm$:} $E_{\mathrm{coker}} \cong \mathcal{L}_{\mathbb{R}} \otimes \mathbb{R}^3_D$, $\int_{(S^2)^3} c_1(\mathcal{L})^3 = \pm 6$};
+\end{tikzpicture}
+\caption{Geometric mechanism of the canonical triple-twist invariant on $M_k = k\overline{\mathbb{CP}}^2$. \textbf{(a)} Upper bounds on the effective marked-stabilizer index versus the mark count $\ell$ (Theorem~\ref{thm:marked-stab}): for $J \neq \varnothing$, dimension alone forces $\operatorname{ind}_H \le 1 - 2\ell - \frac{5k}{2} < 0$ for every $k \in \{1, 2, 3\}$; for $J = \varnothing$, the locally free $9$-dimensional action of $K_{ABC} = \mathrm{SU}(2)^3$ cuts the raw bound $\operatorname{ind}_H \le 1$ down to $\le -8 < 0$. \textbf{(b)} The eight $\mathrm{Spin}^c$ weight summands $\sigma = (\sigma_A, \sigma_B, \sigma_C) \in \{\pm 1\}^3$ of the bare Dirac operator on $\overline{\mathbb{CP}}^2$ at charge $\beta_1 = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, 0)$ (Theorem~\ref{thm:euler6}): the six equatorial mixed weights (forming the dotted cube-edge Petrie hexagon) have $\operatorname{ind}_{\mathbb{C}} = 0$ and trivial kernel/cokernel, while the antipodal pair $\sigma_\pm = (\pm 1, \pm 1, \pm 1)$ has $\operatorname{ind}_{\mathbb{C}} = -1$ and pairs under the real structure $\mathcal{J}$ to give framed Euler count $\eta_{\overline{\mathbb{CP}}^2} = \pm 6$.}
+\label{fig:stab-cube}
+\end{figure}
+
+\subsection{Consequences for the connected-sum law}\label{sec:cs-law}
+
+Combining Theorem~\ref{thm:oai-d}(1)--(2) with our non-spin transfer, we record the exact framed current conclusions used below. For ordered words as in Lemma~\ref{lem:orient-comp}, one obtains simultaneous classes $C_P$ on every finite diagram of punctured problems $P$ with finite upper charge bounds, where $(C_P)_q$ has current degree $-I_k(q)$ and inherits the lower charge bounds of $P$. These classes multiply in order under connected-sum stretching, path comparisons carry the signs of Lemma~\ref{lem:orient-comp}, evaluation at $t_k$ is well-defined with scalar normalization $v = 8\,\mathrm{ev}((C_P)_{t_k})$, and an empty closed endpoint at all $q \le t_k$ forces $v = 0$.
+
+Indeed, we adapt the transports and tags of~\cite[Lemma~10.1]{OAI-D} without a global $G$-bundle: parallel-transport a combined $\widehat{K}$-frame along a curve between completed ends and adjust the arriving tangent frame to the prescribed outgoing tangent frame by right multiplication with either $\mathrm{Spin}(4)$ lift $\pm \widetilde{R}$ of the orthogonal rotation. Since $\mathrm{Spin}(4)$ commutes with $G$ in $\widehat{K}$ and the central element $z \in G$ acts trivially on the isotropy compatibility condition, either lift yields a valid isotropy-compatible orbit transport $\tau : T_- \to T_+$ on an individual orbit (the two lifts differing by right multiplication by $z$, with no global continuous spin lift of the end rotation needed). The relative extension of~\cite[Lemma~10.1]{OAI-D} extends these local choices in separate polynomial coefficients while keeping already prescribed face products fixed. At $t_k$, all three coordinates $t_{k, A}, t_{k, B}, t_{k, C}$ are negative and the sum is $\frac{3k}{4} - 3 < 0$, so Theorem~\ref{thm:marked-stab}(1)--(2) supply the four local-freeness tests of~\cite[Lemma~11.1]{OAI-D} (preserved under cylinder shifts in $U, U^{-1}$, which have nonnegative integral coordinates). Point-face fibers remain odd-dimensional (index $I_0(v')$ minus $5$ plus even auxiliary rank), so point-face integrals vanish with zero $\mu$-insertions; through faces give the composition signs of Lemma~\ref{lem:orient-comp}. Thus the cylinder, main, and path currents satisfy
+\[
+d\mathcal{B} = \mathcal{B}^2, \qquad d\Phi = \mathcal{B}\Phi - \Phi\mathcal{B}, \qquad d\mathcal{H} = \Phi_{\mathrm{end}} - \Phi_{\mathrm{start}} + \mathcal{B}\mathcal{H} + \mathcal{H}\mathcal{B},
+\]
+producing an invertible conjugation series $U$ ($U_0 = 1$, $dU = \mathcal{B} U$) and multiplicative classes $C_P = [U^{-1}\Phi_P U]$ obeying~\eqref{eq:signed-rel}, simultaneous finite truncation~\cite[Proposition~11.3]{OAI-D}, and empty-endpoint vanishing via Lemma~\ref{lem:framed-red}.
+
+\section{Bare \texorpdfstring{$\overline{\mathbb{CP}}^2$}{CP2-bar} metric interpolation, moduli space, and framed Euler count}\label{sec:cp2bar}
+
+Throughout this section we work on $M_1 := \overline{\mathbb{CP}}^2$ ($b_1 = b_2^+ = 0$, $b_2^- = 1$, $\operatorname{sign}(\overline{\mathbb{CP}}^2) = -1$, integral generator $e \in H^2(\overline{\mathbb{CP}}^2; \mathbb{Z})$ with $e^2 = -1$). Under the triple-twist $\widehat{K}$-structure of Section~\ref{sec:twists}, $w_2(P_A) = w_2(P_B) = w_2(P_C) = e \bmod 2$ and $w_2(P_D) = 0$. The minimal nonnegative charge vector is $\beta_1 = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, 0)$, where $I_1(\beta_1) = 3 - 4(\frac{3}{4}) = 0$. We equip $M_1^{\mathrm{cyl}} := \overline{\mathbb{CP}}^2 \setminus \{p_-, p_+\}$ with an explicit positive-scalar-curvature cylindrical metric, identify its bare framed moduli space as $(S^2)^3$, and compute $\eta_{\overline{\mathbb{CP}}^2} = \pm 6$.
+
+\subsection{Conformal round-cap interpolation and exact PSC cylindrical ends}\label{sec:metric-interp}
+
+We first modify the reversed Fubini--Study metric on $\overline{\mathbb{CP}}^2$ inside two tiny disjoint balls to make it exactly round near the puncture centers while preserving positivity of both the scalar curvature $R_g$ and the anti-self-dual Weitzenb\"ock operator $\frac{1}{3} R_g - 2 W_g^+$, and then apply an explicit radial conformal factor to graft exact unit-radius cylindrical ends with strictly positive scalar curvature everywhere. The explicit log-radial cutoff and conformal ODE construction is carried out in full in Appendix~\ref{app:metric}.
+
+\begin{proposition}[Positive scalar curvature and positive Weitzenb\"ock operator on the completion; proved in Appendix~\ref{app:metric}]\label{prop:metric}
+Let $p_-, p_+ \in \overline{\mathbb{CP}}^2$ be two distinct points. There exist a smooth Riemannian metric $g_{\mathrm{comp}}$ on closed $\overline{\mathbb{CP}}^2$ and a smooth positive function $\Omega$ on $M_1^{\mathrm{cyl}} = \overline{\mathbb{CP}}^2 \setminus \{p_-, p_+\}$ such that:
+\begin{enumerate}
+\item On closed $\overline{\mathbb{CP}}^2$, $g_{\mathrm{comp}}$ is isometric to the round four-sphere metric of constant sectional curvature $K = 2$ on two small disjoint geodesic balls $B(p_\pm, r_1)$, and satisfies globally
+\[
+R_{g_{\mathrm{comp}}} \;>\; 0 \qquad \text{and} \qquad \frac{R_{g_{\mathrm{comp}}}}{3}\,\mathrm{id}_{\Lambda^+} - 2 W^+_{g_{\mathrm{comp}}} \;>\; 0
+\]
+as a symmetric endomorphism of $\Lambda^+ T^*\overline{\mathbb{CP}}^2$.
+\item The conformally related metric $g_{\mathrm{cyl}} := \Omega^2 g_{\mathrm{comp}}$ on $M_1^{\mathrm{cyl}}$ agrees with $g_{\mathrm{comp}}$ outside $B(p_-, r_1) \cup B(p_+, r_1)$, restricts near $p_\pm$ to exact unit-radius half-cylinders $(-\infty, t_2] \times S^3$ and $[t_2', +\infty) \times S^3$ with metric $dt^2 + g_{S^3}$, and satisfies $R_{g_{\mathrm{cyl}}} > 0$ everywhere on $M_1^{\mathrm{cyl}}$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The unperturbed framed moduli space on \texorpdfstring{$\overline{\mathbb{CP}}^2_{\mathrm{cyl}}$}{CP2-bar cyl} at charge \texorpdfstring{$\beta_1$}{beta1}}\label{sec:bare-moduli}
+
+Equip $M_1^{\mathrm{cyl}}$ with $(g_{\mathrm{cyl}}, B = 0, f \ge 0)$ where $f \ge 0$ is smooth and compactly supported (automatically admissible under~\cite[\S 5.1]{OAI-D} since $R_{g_{\mathrm{cyl}}} > 0$ and $B = 0$ everywhere).
+
+\begin{proposition}[Minimal charge, spinor vanishing, no breaks, and framed moduli space]\label{prop:bare-moduli}
+For the unperturbed punctured problem $(g_{\mathrm{cyl}}, B = 0, f \ge 0)$ on $M_1^{\mathrm{cyl}}$:
+\begin{enumerate}
+\item Every solution $(A, \psi)$ of~\eqref{eq:airy} on $(M_1^{\mathrm{cyl}}, g_{\mathrm{cyl}})$ with exponential end convergence has $\psi \equiv 0$ and $F_A^+ \equiv 0$, and its charge satisfies $q \ge \beta_1 = (\frac{1}{4}, \frac{1}{4}, \frac{1}{4}, 0)$ componentwise.
+\item At total charge $\beta_1$, there are no broken solutions and no point bubbles. The framed moduli space $\mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1)$ is compact, smooth, unobstructed in its ASD deformation operator, and canonically diffeomorphic as a framed $G$-manifold to
+\[
+\mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1) \;\cong\; \bigl(\mathrm{SU}(2)_A / \mathrm{U}(1)_A\bigr) \times \bigl(\mathrm{SU}(2)_B / \mathrm{U}(1)_B\bigr) \times \bigl(\mathrm{SU}(2)_C / \mathrm{U}(1)_C\bigr) \times \{\mathrm{pt}\} \;\cong\; S^2_A \times S^2_B \times S^2_C.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1.} By exponential end decay, integrating the twisted Lichnerowicz formula by parts on $M_1^{\mathrm{cyl}}$ gives
+\[
+\|\nabla_A \psi\|_{L^2}^2 + \int_{M_1^{\mathrm{cyl}}} \left(4 f|\mu(\psi)|^2 + \frac{R_{g_{\mathrm{cyl}}}}{4}|\psi|^2\right) dV_{g_{\mathrm{cyl}}} \;=\; 0.
+\]
+Since $f \ge 0$ and $R_{g_{\mathrm{cyl}}} > 0$, we obtain $\psi \equiv 0$ and $F_A^+ \equiv 0$. By conformal invariance of the ASD equation and Uhlenbeck removability~\cite[\S 5.1]{OAI-D}, $A$ extends across $p_\pm$ to an ASD connection on $(\overline{\mathbb{CP}}^2, g_{\mathrm{comp}})$, so~\eqref{eq:cw} forces $q_i = (4\pi^2)^{-1}\|F_i^-\|_2^2 \ge 0$. Since $q_i \in \frac{1}{4} + \mathbb{Z}$ ($i \in \{A, B, C\}$) and $q_D \in \mathbb{Z}$, we get $q \ge \beta_1$.
+
+\emph{Part 2.} Any nontrivial cylinder break or point bubble carries charge in $\mathbb{Z}_{\ge 0}^4 \setminus \{0\}$, which would violate $q \ge \beta_1$ on $M_1^{\mathrm{cyl}}$; hence there are no breaks or bubbles at charge $\beta_1$. By conformal invariance and~\cite[Lemma~6.1, \S 12.3]{OAI-D}, the framed ASD moduli space and deformation cohomology coincide with those on closed $(\overline{\mathbb{CP}}^2, g_{\mathrm{comp}})$. Factor by factor:
+\begin{itemize}
+\item \emph{Factor $D$ ($q_D = 0$):} $F_D = 0$ on simply connected $\overline{\mathbb{CP}}^2$ gives the unique trivial connection; $b_1 = b_2^+ = 0$ gives $H^1_D = H^2_{+, D} = 0$, and the incoming frame kills $\mathrm{SU}(2)_D$, yielding one unobstructed framed point.
+\item \emph{Factors $i \in \{A, B, C\}$ ($w_2(P_i) = e \bmod 2$, $q_i = \frac{1}{4}$):} The ASD Weitzenb\"ock formula~\cite{DK90} reads $2 d_{A_i}^+ (d_{A_i}^+)^* = \nabla_{A_i}^* \nabla_{A_i} + \frac{1}{3} R_{g_{\mathrm{comp}}}\mathrm{id}_{\Lambda^+} - 2W^+_{g_{\mathrm{comp}}} > 0$ by Proposition~\ref{prop:metric}(1), forcing $H^2_{+, A_i} = 0$. The unframed ASD index is $8(\frac{1}{4}) - 3 = -1$, so $\dim H^0_{A_i} = 1 + \dim H^1_{A_i} \ge 1$. Since $w_2(P_i) \neq 0$, $A_i$ is nonflat, so its holonomy reduces strictly to $\mathrm{SO}(2) \subset \mathrm{SO}(3)$ ($\dim H^0_{A_i} = 1$, $H^1_{A_i} = 0$). Equivalently, $\operatorname{ad} P_i = \underline{\mathbb{R}} \oplus L_i$ with an ASD $\mathrm{U}(1)$ connection on $L_i$ satisfying $c_1(L_i) \equiv e \pmod{2}$ and $-\frac{1}{4} c_1(L_i)^2 = \frac{1}{4}$, forcing $c_1(L_i) = \pm e$. Choosing the parallel unit vector so $c_1(L_i) = +e$ (reversing the parallel unit vector switches the presentation from $L_i$ to $\overline{L_i}$ via $(-1, \text{conj.})$ on the adjoint bundle, identifying two presentations of the same $\mathrm{SO}(3)$ connection and lifting to $\widehat{K}$ by Lemma~\ref{lem:bundles}, rather than giving an automorphism of a fixed splitting) and using Hodge theory ($b_1 = b_2^+ = 0$) gives a unique unframed ASD class $[A_i]$. Its stabilizer in $\mathrm{SO}(3)$ is strictly $\mathrm{SO}(2)$ rather than $\mathrm{O}(2)$, because $2e \neq 0$ in $H^2(\overline{\mathbb{CP}}^2; \mathbb{Z})$ rules out $L_i \cong \overline{L_i}$ and hence any global Weyl-flip automorphism of the fixed bundle; in the framed $G$-action this lifts to a maximal torus $T_i \cong \mathrm{U}(1) \subset \mathrm{SU}(2)_i$, giving the smooth unobstructed orbit $\mathrm{SU}(2)_i / T_i \cong S^2_i$.
+\end{itemize}
+Taking the product over $i \in \{A, B, C, D\}$ gives $\mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1) \cong S^2_A \times S^2_B \times S^2_C$ with zero ASD cokernel.
+\end{proof}
+
+\subsection{\texorpdfstring{$\mathrm{Spin}^c$}{Spinc} Dirac decomposition and exact framed Euler count \texorpdfstring{$|\eta_{\overline{\mathbb{CP}}^2}| = 6$}{6}}\label{sec:euler6}
+
+Because $\mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1) \cong (S^2)^3$ is a smooth compact connected $6$-manifold with zero ASD cokernel and total framed index $I_1(\beta_1) = 0$, the framed degree $\eta_{\overline{\mathbb{CP}}^2}$ is computed (as in~\cite[\S 12.3]{OAI-D}) by integrating the Euler class of the real rank-$6$ Dirac cokernel bundle over $(S^2)^3$.
+
+\begin{theorem}[Exact bare $\overline{\mathbb{CP}}^2$ framed Euler count]\label{thm:euler6}
+At every $A \in \mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1)$, the coupled real Dirac operator $D_A$ on $(M_1^{\mathrm{cyl}}, g_{\mathrm{cyl}})$ \textup{(}equivalently on $(\overline{\mathbb{CP}}^2, g_{\mathrm{comp}})$\textup{)} satisfies $\ker D_A = 0$ and $\dim_{\mathbb{R}} \operatorname{coker} D_A = 6$. Over $\mathcal{M}^{\mathrm{fr}}_{\overline{\mathbb{CP}}^2}(\beta_1) \cong S^2_A \times S^2_B \times S^2_C$, the real cokernel bundle is isomorphic as a real $G$-equivariant bundle to
+\[
+E_{\mathrm{coker}} \;\cong\; \mathcal{L}_{\mathbb{R}} \otimes_{\mathbb{R}} \mathbb{R}^3_D,
+\]
+where $\mathbb{R}^3_D$ is the constant trivial rank-$3$ adjoint $\mathrm{SU}(2)_D$-bundle and $\mathcal{L} \to (S^2)^3$ is a complex line bundle with $c_1(\mathcal{L}) = \epsilon_A h_A + \epsilon_B h_B + \epsilon_C h_C$ \textup{(}$\epsilon_i \in \{\pm 1\}$, $h_i \in H^2(S^2_i; \mathbb{Z})$ positive generator\textup{)}. Consequently, the ordinary framed degree of the unperturbed problem on $\overline{\mathbb{CP}}^2_{\mathrm{cyl}}$ at charge $\beta_1$ is
+\[
+\eta_{\overline{\mathbb{CP}}^2} \;=\; \pm \int_{S^2_A \times S^2_B \times S^2_C} c_1(\mathcal{L})^3 \;=\; \pm 6.
+\]
+\end{theorem}
+
+\begin{proof}
+By conformal covariance of $D_A$ and~\cite[Lemma~6.1]{OAI-D}, $\ker D_A$ and $\operatorname{coker} D_A$ coincide with those on closed $(\overline{\mathbb{CP}}^2, g_{\mathrm{comp}})$. Fix the base ASD connection $A^{(0)} = (A_A, A_B, A_C, 0)$ with $c_1(L_i) = e$. Under the maximal torus reduction $T_A \times T_B \times T_C \subset \mathrm{SU}(2)^3$, writing formally $U_i = \lambda_i \oplus \lambda_i^{-1}$ ($\lambda_i^{\otimes 2} = L_i$), the complex spinor bundle $S^+ \otimes_{\mathbb{C}} U_A \otimes_{\mathbb{C}} U_B \otimes_{\mathbb{C}} U_C$ decomposes orthogonally and $D_{A^{(0)}}$-invariantly into eight genuine $\mathrm{Spin}^c$ bundles $\mathcal{W}^+_\sigma$ indexed by $\sigma = (\sigma_A, \sigma_B, \sigma_C) \in \{\pm 1\}^3$, with determinant line $\det(\mathcal{W}^+_\sigma) = L_A^{\sigma_A} \otimes L_B^{\sigma_B} \otimes L_C^{\sigma_C}$, characteristic class $c_1(\mathfrak{s}_\sigma) = (\sigma_A + \sigma_B + \sigma_C)e \equiv e \pmod{2}$, and purely anti-self-dual determinant curvature $F_{\det, \sigma}^+ = 0$.
+
+\emph{1. Kernel vanishing.} By the $\mathrm{Spin}^c$ Lichnerowicz formula, $D_\sigma^* D_\sigma = \nabla_\sigma^* \nabla_\sigma + R_{g_{\mathrm{comp}}}/4 > 0$ (Proposition~\ref{prop:metric}(1)), so $\ker D_\sigma = 0$ for all eight $\sigma$ and $\ker D_{A^{(0)}} = 0$.
+
+\emph{2. Exact complex $\mathrm{Spin}^c$ indices.} By Atiyah--Singer ($\operatorname{sign}(\overline{\mathbb{CP}}^2) = -1$, $e^2 = -1$),
+\[
+\operatorname{ind}_{\mathbb{C}}(D_\sigma) \;=\; \frac{c_1(\mathfrak{s}_\sigma)^2 - \operatorname{sign}(\overline{\mathbb{CP}}^2)}{8} \;=\; \frac{1 - (\sigma_A + \sigma_B + \sigma_C)^2}{8}.
+\]
+The six mixed triples ($|\sigma_A + \sigma_B + \sigma_C| = 1$) have $\operatorname{ind}_{\mathbb{C}} = 0$, hence $\operatorname{coker} D_\sigma = 0$. The two extreme triples $\sigma_\pm = (\pm 1, \pm 1, \pm 1)$ have $\operatorname{ind}_{\mathbb{C}} = (1 - 9)/8 = -1$, so $\dim_{\mathbb{C}} \operatorname{coker} D_{\sigma_\pm} = 1$ (Figure~\ref{fig:stab-cube}(b)).
+
+\emph{3. Real structure and homogeneous bundle weights.} The antilinear real structure $\mathcal{J} = \mathcal{J}_0 \otimes \mathcal{J}_A \otimes \mathcal{J}_B \otimes \mathcal{J}_C$ reverses all $T_i$-weights and maps $\operatorname{coker} D_{\sigma_+}$ antilinearly onto $\operatorname{coker} D_{\sigma_-}$, identifying the real cokernel of $D_{A^{(0)}}$ with $(V_+)_{\mathbb{R}} \otimes_{\mathbb{R}} \mathbb{R}^3_D$ ($\dim_{\mathbb{R}} = 6$), where $V_+ := \operatorname{coker} D_{\sigma_+}$. On $\mathcal{W}^\pm_{\sigma_+}$ and $\mathcal{W}^\pm_{\sigma_-}$, $(z_A, z_B, z_C) \in T_A \times T_B \times T_C$ with $z_i = \operatorname{diag}(e^{i\theta_i}, e^{-i\theta_i})$ acts by the inverse characters $e^{+i(\theta_A + \theta_B + \theta_C)}$ and $e^{-i(\theta_A + \theta_B + \theta_C)}$, respectively (defining doublet weights $\pm 1$ in each factor; the ineffective central subgroup $\epsilon_A\epsilon_B\epsilon_C = 1$ acts trivially). Varying the incoming frame over $G / (T_A \times T_B \times T_C \times \mathrm{SU}(2)_D) = S^2_A \times S^2_B \times S^2_C$ yields the homogeneous complex line bundle $\mathcal{L} \cong \mathcal{O}_{S^2_A}(\epsilon_A) \boxtimes \mathcal{O}_{S^2_B}(\epsilon_B) \boxtimes \mathcal{O}_{S^2_C}(\epsilon_C)$ with $c_1(\mathcal{L}) = \epsilon_A h_A + \epsilon_B h_B + \epsilon_C h_C$ ($\epsilon_i \in \{\pm 1\}$).
+
+\emph{4. Euler class integration.} Since $A_D = 0$ is $\mathrm{SU}(2)_D$-fixed, choosing an oriented orthonormal basis of $\mathbb{R}^3_D$ gives $E_{\mathrm{coker}} \cong \mathcal{L}_{\mathbb{R}}^{\oplus 3}$. Up to a single global sign $\varepsilon_0 \in \{\pm 1\}$ on connected $(S^2)^3$, multiplicativity of the Euler class and $h_i^2 = 0$ yield
+\[
+\eta_{\overline{\mathbb{CP}}^2} \;=\; \varepsilon_0 \int_{(S^2)^3} (\epsilon_A h_A + \epsilon_B h_B + \epsilon_C h_C)^3 \;=\; 6\,\varepsilon_0 \epsilon_A \epsilon_B \epsilon_C \;=\; \pm 6.
+\]
+Equivariantly for $\mathrm{SU}(2)_D$ (cf.~\cite[\S 12.3]{OAI-D}), with $x := c_1(\mathcal{L})$ and maximal-torus weight $y$, $e_{\mathrm{SU}(2)_D}(\mathcal{L}_{\mathbb{R}} \otimes \mathbb{R}^3_D) = x(x + 2y)(x - 2y) = x^3 - 4xy^2$, whose fiber integral over $(S^2)^3$ vanishes on $xy^2$ by degree and equals $\pm \int_{(S^2)^3} x^3 = \pm 6$.
+\end{proof}
+
+\section{Connected-sum nonvanishing, polynomiality, Yamabe bounds, and \texorpdfstring{$H_g$}{Hg} extension}\label{sec:connected-sum}
+
+\subsection{Connected-sum fiber product, polynomiality, and all-pairs distinction}\label{sec:poly}
+
+Fix $k \in \{1, 2, 3\}$ and an odd integer $n \ge 1$. Write $B_n$ for the spin of $L(n, 1)$ (omitting $B_1$ with $\eta_{B_1} := 1$; for odd $n \ge 3$, $B_n$ has $\pi_1(B_n) \cong \mathbb{Z}/n$, positive Ricci curvature by~\cite[Theorem~A and Theorem~E(1)]{Rei24}, and odd integer framed flat degree $\eta_{B_n}$ at charge $0$ by Theorem~\ref{thm:oai-d}(3)). Set $M = M_{k, n} := k\overline{\mathbb{CP}}^2 \# B_n$, $\beta_k = (\frac{k}{4}, \frac{k}{4}, \frac{k}{4}, 0)$, $t_k = \beta_k + q_* = (\frac{k}{4}-1, \frac{k}{4}-1, \frac{k}{4}-1, 0)$ where $q_* = (-1, -1, -1, 0)$, and $Y_m := M \# mE$ ($m \ge 0$) oriented by Lemma~\ref{lem:orient-comp}.
+
+\begin{proposition}[Connected-sum evaluation at $m = 1$ and vanishing at $m = 0$]\label{prop:m01}
+Given any finite collection of comparisons among the manifolds below, one may enlarge the finite diagram before choosing simultaneous stabilizations and perturbations to include punctured clean $E$, $k$ copies of the unperturbed PSC problem on $\overline{\mathbb{CP}}^2_{\mathrm{cyl}}$ \textup{(}Proposition~\ref{prop:metric}\textup{)}, unperturbed PSC $B_n$ \textup{(}when $n \ge 3$\textup{)}, the empty PSC representative and comparison path for $Y_0$, all required ordered stretches, and a permutation diffeomorphism path between $Y_1 = M \# E$ and $Y_{\mathrm{ord}} = E \# (\overline{\mathbb{CP}}^2)^{\# k} \# B_n$, protecting the unbroken clean $E$, bare $\overline{\mathbb{CP}}^2$, and flat $B_n$ zero loci. Then:
+\begin{enumerate}
+\item $Y_0 = k\overline{\mathbb{CP}}^2 \# B_n$ admits a PSC metric with no ordinary solution at any $q \le t_k$, giving $v_{Y_0} = 0$.
+\item $v_{Y_{\mathrm{ord}}} = \eta_{\overline{\mathbb{CP}}^2}^k \, \eta_{B_n} \, \nu(E)$, and consequently $|v_{Y_1}| = 6^k |\eta_{B_n}| |\nu(E)| > 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{Part 1 ($m = 0$).} By~\cite{GL80, Rei24}, $Y_0 = k\overline{\mathbb{CP}}^2 \# B_n$ carries a PSC metric $g_0$. By the integrated Lichnerowicz formula for ordinary equations ($B = 0$), every solution has $\psi \equiv 0$ and $F_A^+ \equiv 0$, forcing $q_i \ge 0$ by~\eqref{eq:cw}; yet $q \le t_k$ implies $q_A \le \frac{k}{4} - 1 \le -\frac{1}{4} < 0$. Thus $(Y_0, g_0)$ is an empty clean endpoint at all $q \le t_k$, giving $v_{Y_0} = 0$ by Lemma~\ref{lem:framed-red} and Section~\ref{sec:cs-law}.
+
+\emph{Part 2 ($m = 1$).} Form $Y_{\mathrm{ord}} = E \# (\overline{\mathbb{CP}}^2)^{\# k} \# B_n$ with clean $E$ first (so the incoming $G$-frame action sits on $E$, as in~\cite[\S 12.3]{OAI-D}). By the connected-sum law (Section~\ref{sec:cs-law}), $C_{Y_{\mathrm{ord}}} = C_E \cdot (C_{\overline{\mathbb{CP}}^2})^k \cdot C_{B_n}$. In any charge decomposition summing to $t_k = q_* + k \beta_1$, each $\overline{\mathbb{CP}}^2_j$ has $q \ge \beta_1$ (Proposition~\ref{prop:bare-moduli}(1)), $B_n$ has $q \ge 0$, and nonconstant cylinder conjugation terms lie in $\mathbb{Z}_{\ge 0}^4 \setminus \{0\}$. Any excess above $(q_*, \beta_1, \dots, \beta_1, 0)$ would force $q(E) \le q_*$ with $q(E) \neq q_*$, contradicting cleanness of $E$ (Theorem~\ref{thm:oai-e}). Hence $(q_*, \beta_1, \dots, \beta_1, 0)$ is the unique contributing charge tuple, with constant conjugation terms and zero breaks (Proposition~\ref{prop:bare-moduli}(2)), so all three unbroken interior loci may be protected under Theorem~\ref{thm:marked-stab}. Iterated fiber integration from right to left (every $\overline{\mathbb{CP}}^2$ and $B_n$ factor has framed index $0$ and even stabilized fiber dimension, so vertical Thom forms multiply the base evaluation with no Koszul sign) yields
+\[
+v_{Y_{\mathrm{ord}}} \;=\; 8\,\mathrm{ev}\bigl(C_{Y_{\mathrm{ord}}, t_k}\bigr) \;=\; \eta_{\overline{\mathbb{CP}}^2}^k \, \eta_{B_n} \cdot 8\,\mathrm{ev}\bigl(C_{E, q_*}\bigr) \;=\; \eta_{\overline{\mathbb{CP}}^2}^k \, \eta_{B_n} \, \nu(E).
+\]
+By Theorem~\ref{thm:euler6} ($|\eta_{\overline{\mathbb{CP}}^2}| = 6$), Theorem~\ref{thm:oai-d}(3) ($\eta_{B_n}$ odd), Theorem~\ref{thm:oai-e} ($\nu(E) \equiv \pm 1 \pmod{3}$), and the signed permutation comparison~\eqref{eq:signed-rel} ($v_{Y_1} = \pm v_{Y_{\mathrm{ord}}}$), we obtain $|v_{Y_1}| = 6^k |\eta_{B_n}| |\nu(E)| > 0$.
+\end{proof}
+
+\begin{proposition}[Vanishing of high finite differences for $k \in \{1, 2, 3\}$]\label{prop:fin-diff}
+Fix $M = k\overline{\mathbb{CP}}^2 \# B_n$ \textup{(}$k \in \{1, 2, 3\}$, odd $n \ge 1$\textup{)} and finitely many oriented smooth homotopy four-spheres $Z_1, \dots, Z_s$ \textup{(}with $S = S^4$\textup{)}. Fix punctured problems on $M, Z_1, \dots, Z_s, S$, and let $L \in \mathbb{Z}_{\ge 0}$ satisfy that every solution on these problems \textup{(}and every conjugation term\textup{)} has coordinate sum at least $-L$. Then for every ordered mixed forward difference $\Delta_{j_1} \cdots \Delta_{j_r}$ \textup{(}$j_1 \le \dots \le j_r$\textup{)} of order $r \ge 5L + 4$ at zero multiplicities, any finite collection of such differences vanishes simultaneously for the diagram evaluations $v_{M \# (\#_{n_1} Z_1) \# \cdots \# (\#_{n_s} Z_s)}$.
+\end{proposition}
+
+\begin{proof}
+We adapt~\cite[Proposition~12.2]{OAI-D} to $t_k$, invoking~\cite[Lemma~12.1]{OAI-D} \emph{exclusively} on the spin homotopy four-spheres $Z_j$ and $S$, never on $M$. Include the $2^r$ ordered sums $M \# N_1 \# \cdots \# N_r$ ($N_i \in \{Z_{j_i}, S\}$) and canonical $S$-removal paths in one diagram. By the connected-sum law, $(\Delta_{j_1} \cdots \Delta_{j_r} v)(0)$ equals $8$ times the charge-$t_k$ evaluation of $C_M \prod_{i=1}^r (C_{Z_{j_i}} - C_S)$.
+
+For any decomposition $q^{(0)} + q^{(1)} + \cdots + q^{(r)} = t_k$ ($q^{(0)} \in \beta_k + \mathbb{Z}^4$, $q^{(i)} \in \mathbb{Z}^4$), since $k \in \{1, 2, 3\}$, we have $t_{k, A} = t_{k, B} = t_{k, C} = \frac{k}{4} - 1 \le -\frac{1}{4} < 0$ and coordinate sum $s(t_k) = \frac{3k}{4} - 3 \le -\frac{3}{4} < 0$. Choose positions $a_A, a_B, a_C, a_\Sigma \in \{0, \dots, r\}$ with $q^{(a_i)}_i < 0$ ($i = A, B, C$) and $s(q^{(a_\Sigma)}) < 0$. Then $\mathcal{K} := \{0, a_A, a_B, a_C, a_\Sigma\}$ has $|\mathcal{K}| \le 5$, always contains $0$, and its complement $\mathcal{U} := \{1, \dots, r\} \setminus \mathcal{K}$ consists of at least $r - 4$ purely spin homotopy-sphere positions. By Theorem~\ref{thm:marked-stab} (on $M$) and~\cite[Lemma~9.1]{OAI-D} (on the spheres), the tags in $\mathcal{K}$ alone enforce local freeness, so we may project away all tags in $\mathcal{U}$ without altering the scalar evaluation~\cite[Lemma~11.1(3)]{OAI-D}. Enlarging the diagram via~\cite[Lemma~12.1]{OAI-D} so $\overline{C}_{Z_j, 0} = \overline{C}_{S, 0} = 1$ (preserving the floor $-L$), every nonzero term at $i \in \mathcal{U}$ satisfies $q^{(i)} \in \mathbb{Z}_{\ge 0}^4 \setminus \{0\}$, hence $s(q^{(i)}) \ge 1$, while every $a \in \mathcal{K}$ has $s(q^{(a)}) \ge -L$. Summing yields
+\[
+\frac{3k}{4} - 3 \;=\; s(t_k) \;=\; \sum_{a \in \mathcal{K}} s(q^{(a)}) + \sum_{i \in \mathcal{U}} s(q^{(i)}) \;\ge\; -5L + (r - 4),
+\]
+forcing $r \le 5L + 1 + \frac{3k}{4} \le 5L + \frac{13}{4} < 5L + 4$. Thus every difference of order $r \ge 5L + 4$ vanishes identically.
+\end{proof}
+
+\begin{theorem}[Simultaneous polynomial invariant, canonical exceptional set, and nondiffeomorphism]\label{thm:poly}
+Fix $k \in \{1, 2, 3\}$ and an odd integer $n \ge 1$, and put $Y_m := k\overline{\mathbb{CP}}^2 \# B_n \# mE$ \textup{(}$m \ge 0$\textup{)}. Let
+\[
+\mathcal{E}_{k, n} \;:=\; \bigl\{m \ge 1 : Y_m \text{ admits a metric with no ordinary solution } (B = 0) \text{ at any } q \le t_k\bigr\}.
+\]
+There exists a nonconstant polynomial $P = P_{k, n} \in \mathbb{Q}[x]$ solving the countable linear system \textup{(E1)--(E4)} below such that:
+\begin{enumerate}
+\item $P(0) = 0$ and $|P(1)| = 6^k |\eta_{B_n}| |\nu(E)| > 0$.
+\item Whenever $Y_m \cong^+ Y_{m'}$ \textup{(}orientation-preserving diffeomorphism\textup{)}, $P(m) = \pm P(m')$ and hence $P(m)^2 = P(m')^2$.
+\item The canonical exceptional set
+\[
+Z_{k, n} \;:=\; \bigl\{m \ge 1 : P(m) = 0 \text{ for every admissible rational polynomial } P \text{ solving \textup{(E1)--(E4)}}\bigr\}
+\]
+satisfies $Z_{k, n} = \mathcal{E}_{k, n}$, is finite with $1 \notin Z_{k, n}$ and $|Z_{k, n}| \le 5L + 2$, and for every $m \ge 1$ outside $Z_{k, n}$ \textup{(}including $m = 1$ and all sufficiently large $m$\textup{)}, every Riemannian metric $g$ on $Y_m$ admits a solution of the ordinary triple-twist equations \textup{(}$B = 0$\textup{)} at some charge $q \le t_k$.
+\end{enumerate}
+Consequently, the manifolds $\{Y_m\}_{m \ge 0}$---and their orientation reversals $X_{k, n; m} := -Y_m \cong^+ (-mE) \# k\mathbb{CP}^2 \# B_n$---are pairwise nondiffeomorphic in either orientation for all $0 \le m < m'$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: Simultaneous rational extension.} Fix the base choices of Propositions~\ref{prop:m01} and~\ref{prop:fin-diff} for $Z_1 = E$ (charge floor $L \ge 0$, permutation sign $s_1 \in \{\pm 1\}$). On the free $\mathbb{Q}$-vector space $V_{\mathbb{Q}} = \bigoplus_{m \ge 0} \mathbb{Q} e_m$, impose on a functional $\lambda : V_{\mathbb{Q}} \to \mathbb{Q}$ ($v_m := \lambda(e_m)$) the countable $\mathbb{Q}$-linear system $\mathcal{S}$:
+\begin{itemize}
+\item[(E1)] $v_0 = 0$ and $v_1 = s_1 \eta_{\overline{\mathbb{CP}}^2}^k \eta_{B_n} \nu(E)$;
+\item[(E2)] $v_m = 0$ whenever $Y_m$ admits a metric $g_m$ with no ordinary solution ($B = 0$) at any $q \le t_k$ (i.e., $m \in \mathcal{E}_{k, n}$);
+\item[(E3)] $v_m - s_{mm'} v_{m'} = 0$ for each diffeomorphic pair $Y_m \cong^+ Y_{m'}$ with $m < m'$, with fixed comparison sign $s_{mm'} \in \{\pm 1\}$ from Lemma~\ref{lem:orient-comp};
+\item[(E4)] $\sum_{j=0}^r (-1)^{r-j}\binom{r}{j} v_j = 0$ for every $r \ge 5L + 4$.
+\end{itemize}
+Every finite subsystem $\mathcal{S}_0 \subset \mathcal{S}$ is realized simultaneously in $\mathbb{R}$ by one finite diagram combining Propositions~\ref{prop:m01} and~\ref{prop:fin-diff} with the finitely many empty endpoints in (E2) and diffeomorphism paths in (E3) (cf.~\cite[\S 12.4]{OAI-D}). Because $\mathcal{S}$ has rational coefficients and right-hand sides, any finite $\mathbb{Q}$-linear dependence among left-hand forms forces the same relation on right-hand sides, so $\mathcal{S}$ admits a rational solution $v_m \in \mathbb{Q}$. By (E4) and Newton's forward-difference formula, $v_m = \sum_{j=0}^{5L+3} (\Delta^j v)(0)\binom{m}{j}$ defines a polynomial $P_0 \in \mathbb{Q}[x]$ of degree at most $5L + 3$ satisfying (1)--(2) and vanishing on $\mathcal{E}_{k, n}$, nonconstant since $P_0(0) = 0 \neq P_0(1)$.
+
+\emph{Step 2: All-pairs nondiffeomorphism via $P_0(m)^2$ and canonical exceptional set.} Fix $0 \le m < m'$. Since $\operatorname{sign}(Y_m) = -k \neq 0$, no orientation-reversing diffeomorphism $Y_m \to Y_{m'}$ exists. If $Y_m \cong^+ Y_{m'}$, then $Y_{m+r} \cong^+ Y_{m'+r}$ for all $r \ge 0$, so (2) forces $P_0(m + r)^2 = P_0(m' + r)^2$ for all $r \ge 0$. Thus the polynomial $P_0(x + m' - m)^2 - P_0(x)^2$ has infinitely many roots and vanishes identically, making $P_0(x)^2$ periodic and hence constant, contradicting $P_0(0)^2 = 0 < P_0(1)^2$.
+
+In particular, (E2) implies $\mathcal{E}_{k, n} \subseteq \{m \ge 1 : P_0(m) = 0\}$, so $\mathcal{E}_{k, n}$ is finite with $1 \notin \mathcal{E}_{k, n}$ and $|\mathcal{E}_{k, n}| \le \deg(P_0) - 1 \le 5L + 2$, and every admissible $P$ solving (E1)--(E4) vanishes on $\mathcal{E}_{k, n}$. Conversely, because all-pairs nondiffeomorphism makes (E3) vacuous, the normalized polynomial
+\[
+P_{\min}(x) \;:=\; v_1 \, x \prod_{j \in \mathcal{E}_{k, n}} \frac{x - j}{1 - j}
+\]
+has degree $1 + |\mathcal{E}_{k, n}| \le \deg(P_0) \le 5L + 3$ and solves (E1)--(E4) with exact positive-integer zero set $\mathcal{E}_{k, n}$. Hence $Z_{k, n} = \mathcal{E}_{k, n}$ (independent of $L$ and of the choice of witness $P$), proving (3).
+
+\emph{Step 3: Orientation reversal.} Reflection across a diameter of the $B^2$ factor in $(L(n, 1) \setminus \operatorname{int} B^3) \times B^2$ restricts to an orientation-reversing self-diffeomorphism of $B_n$, so $-B_n \cong^+ B_n$ and $-Y_m \cong^+ (-mE) \# k\mathbb{CP}^2 \# B_n = X_{k, n; m}$, which is homeomorphic to $k\mathbb{CP}^2 \# B_n$ by Freedman's theorem~\cite{Fre82} and Brown's generalized Schoenflies theorem~\cite{Bro60}.
+\end{proof}
+
+\subsection{Explicit curvature and smooth Yamabe upper bounds}\label{sec:yamabe}
+
+Recall that for a closed smooth Riemannian four-manifold $(X, g)$, the Yamabe constant and smooth Yamabe invariant are
+\[
+Y(X, [g]) \;:=\; \inf_{\substack{u \in C^\infty(X) \\ u > 0}} \frac{\int_X (6|du|_g^2 + R_g u^2)\, dV_g}{\bigl(\int_X u^4\, dV_g\bigr)^{1/2}}, \qquad \mathcal{Y}(X) \;:=\; \sup_{[g]} Y(X, [g]).
+\]
+By the solution of the Yamabe problem, each conformal class $[g]$ contains a unit-volume constant-scalar-curvature metric realizing $Y(X, [g])$; in particular, $\mathcal{Y}(X) > 0$ if and only if $X$ admits positive scalar curvature, and $\mathcal{Y}(-X) = \mathcal{Y}(X)$.
+
+\begin{theorem}[Non-spin triple-twist curvature and Yamabe bound]\label{thm:yamabe}
+Fix $k \in \{1, 2, 3\}$, odd $n \ge 1$, and $m \ge 1$ outside the canonical exceptional set $Z_{k, n}$ of Theorem~\ref{thm:poly}, and let $Y = Y_m = M_k \# B_n \# mE$ \textup{(}so $-Y \cong^+ X_{k, n; m}$\textup{)}. Then:
+\begin{enumerate}
+\item Every smooth Riemannian metric $g$ on $Y$ admits a solution $(A, \psi)$ of the ordinary triple-twist equations $D_A \psi = 0$, $F_A^+ = \mu(\psi)$ at some charge $q \le t_k$.
+\item Every smooth Riemannian metric $g$ on $Y$ \textup{(}equivalently on $X_{k, n; m}$\textup{)} satisfies
+\[
+\|R_g^-\|_{L^2(Y, g)} \;\ge\; 4\pi\sqrt{8 - 2k}, \qquad \mathcal{Y}(X_{k, n; m}) \;=\; \mathcal{Y}(Y) \;\le\; -4\pi\sqrt{8 - 2k} \;<\; 0.
+\]
+In particular, $X_{k, n; m}$ admits no metric of positive scalar curvature.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) is Theorem~\ref{thm:poly}(3). For (2), let $(A, \psi)$ solve $D_A \psi = 0$, $F_A^+ = \mu(\psi)$ at charge $q \le t_k$. Integrating the Weitzenb\"ock--Lichnerowicz formula~\cite{Lic63} $D_A^* D_A \psi = \nabla_A^* \nabla_A \psi + \frac{R_g}{4}\psi + \sum_i c(F_i^+)\psi$ against $\psi$ using $\langle c(F_i^+)\psi, \psi \rangle = 4\langle F_i^+, \mu_i(\psi) \rangle$ yields
+\[
+\|\nabla_A \psi\|_{L^2}^2 + 4\|F^+\|_{L^2}^2 \;=\; -\frac{1}{4}\int_Y R_g |\psi|^2\, dV_g.
+\]
+Write $w := |\psi|^2 \ge 0$, $s := R_g^- \ge 0$, $R_g^+ := \max\{R_g, 0\} \ge 0$, and $\delta := \sum_i (t_{k, i} - q_i) \ge 0$. Since $-\sum_i q_i = \frac{3(4 - k)}{4} + \delta$, summing~\eqref{eq:cw} gives $\|F^+\|_{L^2}^2 = 3(4 - k)\pi^2 + 4\pi^2 \delta + \|F^-\|_{L^2}^2$. Dividing the integrated Lichnerowicz identity by $2$, substituting Chern--Weil for one copy of $\|F^+\|_{L^2}^2$ and $\|\mu(\psi)\|_{L^2}^2$ for the other, and completing the square $\frac{w^2}{24} - \frac{1}{8} sw = \frac{1}{24}(w - \frac{3}{2}s)^2 - \frac{3}{32}s^2$ yields the exact identity (generalizing~\cite[Eq.~(4.1)]{OAI-D})
+\begin{align*}
+\frac{3}{32}\int_Y s^2\, dV_g - 3(4 - k)\pi^2
+&\;=\; 4\pi^2\delta + \|F^-\|_{L^2}^2 + \frac{1}{2}\|\nabla_A \psi\|_{L^2}^2 + \frac{1}{8}\int_Y R_g^+ w\, dV_g \\
+&\qquad + \frac{1}{24}\int_Y \Bigl(w - \frac{3}{2}s\Bigr)^2 dV_g + \int_Y \Bigl(|\mu(\psi)|^2 - \frac{w^2}{24}\Bigr)\, dV_g.
+\end{align*}
+Every right-hand term is nonnegative by $\delta \ge 0$ and Theorem~\ref{thm:oai-d}(1) ($|\mu(\psi)|^2 \ge w^2/24$). Hence $\int_Y (R_g^-)^2\, dV_g \ge 32(4 - k)\pi^2 = 16(8 - 2k)\pi^2$, giving $\|R_g^-\|_{L^2} \ge 4\pi\sqrt{8 - 2k}$. For any conformal class $[g]$, taking a unit-volume constant-scalar-curvature Yamabe metric $g_0 \in [g]$ forces $Y(Y, [g]) < 0$ and $-Y(Y, [g]) = \|R_{g_0}^-\|_{L^2} \ge 4\pi\sqrt{8 - 2k}$; taking the supremum over $[g]$ yields $\mathcal{Y}(X_{k, n; m}) = \mathcal{Y}(Y) \le -4\pi\sqrt{8 - 2k} < 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main-cp2}, \ref{thm:rosenberg}, and~\ref{thm:bn}]
+Theorems~\ref{thm:poly} and~\ref{thm:yamabe} immediately give Theorem~\ref{thm:bn}, and setting $n = 1$ gives Theorem~\ref{thm:main-cp2}. For Theorem~\ref{thm:rosenberg}, Fubini--Study $\mathbb{CP}^2$ is Einstein and hence realizes the Yamabe constant $Y(\mathbb{CP}^2, [g_{\mathrm{FS}}]) = 12\sqrt{2}\,\pi > 0$ in its conformal class by Obata's theorem~\cite{Oba71} (with $\mathcal{Y}(\mathbb{CP}^2) = 12\sqrt{2}\,\pi$ by Gursky--LeBrun~\cite{GL98}), so Kobayashi's connected-sum inequality~\cite[Theorem~2]{Kob87} gives $\mathcal{Y}(C_k) \ge 12\sqrt{2}\,\pi > 0$ for all $k \ge 1$, while Theorem~\ref{thm:main-cp2} yields homeomorphic smoothings $X_{k, m}$ (for every $m \ge 1$ outside $Z_{k, 1}$, including $m = 1$ and all sufficiently large $m$) with $\mathcal{Y}(X_{k, m}) \le -4\pi\sqrt{8 - 2k} < 0$, proving (1). On $-X_{k, m} = M_k \# mE$, we have $\pi_1 = 1$, $w_2 \neq 0$, $b_2^+ = 0$, $b_2^- = k$, and $\mathcal{Y} < 0$. On the opposite orientation $+X_{k, m} = (-mE) \# k\mathbb{CP}^2$, when $k \in \{2, 3\}$ one has $b_2^+ = k \ge 2$ and $+X_{k, m}$ splits as a connected sum of two summands with $b_2^+ \ge 1$, so all Seiberg--Witten invariants vanish identically; when $k = 1$, $+X_{1, m} = (-mE) \# \mathbb{CP}^2$ has $b_2^+ = 1$ and neck-stretching along the $S^3$ separating $-mE$ from positive-scalar-curvature $\mathbb{CP}^2$ gives vanishing Seiberg--Witten invariant in the small-perturbation chamber, proving (2).
+\end{proof}
+
+\begin{remark}[Seiberg--Witten invariants and $b_2^+ = 1$ chamber dependence]\label{rem:sw-chamber}
+Rosenberg's Conjecture~1.19~\cite{Ros07} is stated for an underlying smooth four-manifold (without fixing orientation) and excludes spin manifolds with nonzero Dirac index as well as manifolds with $b_2^+ \ge 1$ having a nonzero Seiberg--Witten invariant, flagging $b_2^+ = 1$ as metric-dependent. For $k \in \{2, 3\}$, $+X_{k, m}$ has $b_2^+ \ge 2$, so its Seiberg--Witten invariants are chamber-independent and vanish identically; hence $X_{2, m}$ and $X_{3, m}$ ($m \notin Z_{k, 1}$) refute Rosenberg's conjecture unconditionally. For $k = 1$, the wall-crossing formula on $b_2^+ = 1, b_1 = 0$ gives Seiberg--Witten invariant $\pm 1$ on $+X_{1, m}$ in the chamber opposite to the small-perturbation (positive-scalar-curvature) chamber, exactly as on standard $\mathbb{CP}^2$ (which admits positive scalar curvature); accordingly, $X_{1, m}$ refutes the conjecture under the small-perturbation-chamber reading.
+\end{remark}
+
+\subsection{Surgery cancellation and negative-Yamabe extension to \texorpdfstring{$k\mathbb{CP}^2 \# B_n \# H_g$}{kCP2 \# Bn \# Hg}}\label{sec:hg}
+
+We now prove Theorem~\ref{thm:hg}, combining the surgery-cancellation and Yamabe-surgery lemmas of Petean~\cite{Pet98}, Ammann--Dahl--Humbert~\cite{ADH13}, and Akhmedov--Park~\cite[Proposition~4 and Lemma~6]{AP26}, whose self-contained verification in our non-spin definite setting is recorded in Appendix~\ref{app:surgery}.
+
+\begin{lemma}[Cancellation of $H_g$ on cyclic-fundamental-group four-manifolds; proved in Appendix~\ref{app:surgery}]\label{lem:hg-cancel}
+Let $N, N'$ be closed connected oriented smooth four-manifolds with $\pi_1(N) \cong \pi_1(N') \cong \mathbb{Z}/n$ \textup{(}$n \ge 1$\textup{)}, and let $g \ge 1$. If there is a diffeomorphism $f : N \# H_g \to N' \# H_g$, then there is a diffeomorphism $N \to N'$ of the same orientation sign as $f$.
+\end{lemma}
+
+\begin{lemma}[Yamabe invariance under connected sum with $H_g$ when $\mathcal{Y} \le 0$; proved in Appendix~\ref{app:surgery}]\label{lem:yamabe-hg}
+If $N$ is a closed connected oriented smooth four-manifold with $\mathcal{Y}(N) \le 0$, then $\mathcal{Y}(N \# H_g) = \mathcal{Y}(N)$ for every integer $g \ge 0$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hg}]
+For $g = 0$, this is Theorems~\ref{thm:poly} and~\ref{thm:yamabe}. For $g \ge 1$ and $0 \le m < m'$, any diffeomorphism $f : X_{k, n, g; m} \to X_{k, n, g; m'}$ must be orientation-preserving because $\operatorname{sign}(X_{k, n, g; m}) = +k \neq 0$; Lemma~\ref{lem:hg-cancel} then produces an orientation-preserving diffeomorphism $X_{k, n; m} \to X_{k, n; m'}$, contradicting Theorem~\ref{thm:bn}. Whenever $m \ge 1$ lies outside $Z_{k, n}$, Theorem~\ref{thm:yamabe} gives $\mathcal{Y}(X_{k, n; m}) \le -4\pi\sqrt{8 - 2k} < 0$, so Lemma~\ref{lem:yamabe-hg} yields $\mathcal{Y}(X_{k, n, g; m}) = \mathcal{Y}(X_{k, n; m}) \le -4\pi\sqrt{8 - 2k} < 0$ (whereas standard $C_k \# B_n \# H_g$ admits positive scalar curvature by~\cite{GL80, Rei24}).
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+The canonical triple Stiefel--Whitney twist $\widehat{K}$ lifts the spin $b_2 = 0$ Airy monopole machinery of~\cite{OAI-D, OAI-E} directly into the non-spin definite regime $k\mathbb{CP}^2$ ($k \in \{1, 2, 3\}$) without $\mu$-insertions or homology-basis choices, establishing unmarked all-pairs nondiffeomorphism, topological non-invariance of the smooth Yamabe invariant, and closed simply connected non-spin definite counterexamples to Rosenberg's positive-scalar-curvature criterion (unconditionally for $k = 2, 3$, and in the small-perturbation chamber for $k = 1$). At $k = 4$, the $q_D = 0$ target charge $t_{k, i} = \frac{k}{4} - 1$ and the corresponding curvature floor $4\pi\sqrt{8 - 2k}$ vanish together. This framework naturally motivates three open questions.
+
+\begin{question}[Unmarked infinitude and negative Yamabe invariants for $k \ge 4$]
+With $q_D = 0$, the canonical triple twist $w_2(P_A) = w_2(P_B) = w_2(P_C) = w_2(TX)$ yields strictly negative target charges $t_{k, i} = \frac{k}{4} - 1 < 0$ and the explicit curvature bound $\|R_g^-\|_{L^2} \ge 4\pi\sqrt{8 - 2k} > 0$ for $k \in \{0, 1, 2, 3\}$ (hence $k \in \{1, 2, 3\}$ among non-spin $k\mathbb{CP}^2$). This $k = 4$ boundary arises from fixing $q_D = 0$ rather than from the index itself: for instance, the charge $t' = (\frac{k}{4} - 3, \frac{k}{4} - 3, \frac{k}{4} - 3, 1)$ still satisfies $I_k(t') = 12$ with negative $A, B, C$ coordinates and negative coordinate sum $\frac{3k}{4} - 8 < 0$ for all $k \le 10$, but lacks a nonzero $m = 1$ seed from Theorem~\ref{thm:oai-e}. Can a nonzero $m = 1$ seed at an index-$12$ charge with negative coordinate sum, higher-rank twists, or multi-monopole insertions extend unmarked all-pairs nondiffeomorphism and strictly negative smooth Yamabe bounds to $k\mathbb{CP}^2$ for $k \ge 4$?
+\end{question}
+
+\begin{question}[Exact values of $\mathcal{Y}(X_{k, m})$ and emptiness of the canonical exceptional set $Z_{k, n}$]
+By Kobayashi's connected-sum inequality~\cite[Theorem~2]{Kob87} (since $\mathcal{Y}(C_k) > 0$) and Theorem~\ref{thm:main-cp2}, at $m = 1$ we have $\mathcal{Y}(X_{k, 1}) \in [-8\sqrt{2}\,\pi,\, -4\pi\sqrt{8 - 2k}]$ for each $k \in \{1, 2, 3\}$, while for general $m \ge 1$ outside the finite canonical exceptional set $Z_{k, 1}$ we have $\mathcal{Y}(X_{k, m}) \le -4\pi\sqrt{8 - 2k}$. What is the exact value of $\mathcal{Y}(X_{k, 1})$ within $[-8\sqrt{2}\,\pi,\, -4\pi\sqrt{8 - 2k}]$, how does $\mathcal{Y}(X_{k, m})$ behave as $m \to \infty$, does every $X_{k, n; m}$ ($m \ge 1$) satisfy $\mathcal{Y}(X_{k, n; m}) \le -4\pi\sqrt{8 - 2k}$, and more specifically is $Z_{k, n} = \varnothing$ (equivalently, does every Riemannian metric on every $Y_m$, $m \ge 1$, admit an ordinary triple-twist solution at some $q \le t_k$, i.e., does there exist an admissible $P_{k, n}$ nonzero at every $m \ge 1$)?
+\end{question}
+
+\begin{question}[Even abelianization, broader fundamental groups, and mixed sums]
+The lifting and orientation arguments of Sections~\ref{sec:twists}--\ref{sec:signs} require only that $H_1(X; \mathbb{Z})$ be finite of odd order (so $H^1(X; \mathbb{F}_2) = 0$ and odd-order homology classes annihilate $2$-torsion obstructions; in particular, connected sums $B_{n_1} \# \cdots \# B_{n_r}$ with odd $n_i$, as well as homology four-spheres with $2$-torsion in $\pi_1$ such as the spin of the Poincar\'e homology sphere, still pass the bundle-lift test, and Theorems~\ref{thm:bn}--\ref{thm:hg} treat cyclic odd-order $\pi_1 = \mathbb{Z}/n$ and free products $\mathbb{Z}/n * F_g$). Can the triple-twist construction be extended to definite four-manifolds with even abelianization ($2$-torsion in $H_1(X; \mathbb{Z})$, i.e., $H^1(X; \mathbb{F}_2) \neq 0$) or to finite non-cyclic or infinite fundamental groups where the flat-locus degree computation or $H_g$ surgery cancellation fails, or combined with indefinite Seiberg--Witten invariants on connected sums with $k\mathbb{CP}^2$?
+\end{question}
+
+\appendix
+\section{Conformal round-cap interpolation and surgery verification}\label{app:aux}
+
+This appendix provides the self-contained proofs of the explicit conformal round-cap metric construction (Proposition~\ref{prop:metric}) and the $H_g$ surgery-cancellation and Yamabe-invariance lemmas (Lemmas~\ref{lem:hg-cancel}--\ref{lem:yamabe-hg}).
+
+\subsection{Explicit conformal round-cap interpolation on \texorpdfstring{$\overline{\mathbb{CP}}^2$}{CP2-bar}}\label{app:metric}
+
+\begin{proof}[Proof of Proposition~\ref{prop:metric}]
+\emph{Step 1: Log-radial interpolation to round caps.} Equip $\overline{\mathbb{CP}}^2$ with the reversed Fubini--Study metric $g_{\mathrm{FS}}$ normalized so that sectional curvatures lie in $[1, 4]$, $\mathrm{Ric}(g_{\mathrm{FS}}) = 6 g_{\mathrm{FS}}$, and $R_{g_{\mathrm{FS}}} \equiv 24$. Since standard $\mathbb{CP}^2$ has $W^- = 0$, reversing orientation gives $W^+_{g_{\mathrm{FS}}} \equiv 0$. Let $g_{S^4}$ be the round metric of sectional curvature $K = 2$ on $S^4$, which matches $\mathrm{Ric}(g_{S^4}) = 6 g_{S^4}$, $R_{g_{S^4}} \equiv 24$, and $W^\pm_{g_{S^4}} \equiv 0$.
+
+In geodesic normal coordinates $x$ centered at $p \in \{p_-, p_+\}$ on disjoint balls $B(p, r_0)$ (pulling back $g_{S^4}$ via normal coordinates), $\Delta g := g_{S^4} - g_{\mathrm{FS}}$ satisfies $|\Delta g| \le C r^2$, $|\partial \Delta g| \le C r$, and $|\partial^2 \Delta g| \le C$ ($r = |x|$). Pick a smooth non-increasing cutoff $\eta : \mathbb{R} \to [0, 1]$ with $\eta = 1$ on $(-\infty, 0]$ and $\eta = 0$ on $[1, \infty)$. For $0 < \varepsilon < r_0$ and $L > 1$, set $r_1 := \varepsilon e^{-L}$ and $\chi(r) := \eta(\log(r/r_1)/L)$, so $|\partial_r \chi| \le C_0/(Lr)$ and $|\partial_r^2 \chi| \le C_0/(Lr^2)$ on $[r_1, \varepsilon]$. Define $g_{\mathrm{comp}} := g_{\mathrm{FS}} + \chi(r)\Delta g$ inside $B(p_\pm, \varepsilon)$ and $g_{\mathrm{FS}}$ outside. Then $\Gamma(g_{\mathrm{comp}}) = O(\varepsilon)$, while the cross terms $|(\partial\chi)(\partial\Delta g)|$ and $|(\partial^2\chi)\Delta g|$ are $O(1/L)$, yielding
+\[
+\mathrm{Rm}(g_{\mathrm{comp}})(x) \;=\; \bigl(1 - \chi(r)\bigr)\mathrm{Rm}(g_{\mathrm{FS}})(p) + \chi(r)\mathrm{Rm}(g_{S^4})(p) + O\!\left(\varepsilon + \frac{1}{L}\right).
+\]
+Consequently $R_{g_{\mathrm{comp}}} = 24 + O(\varepsilon + L^{-1})$ and $W^+_{g_{\mathrm{comp}}} = O(\varepsilon + L^{-1})$ on $B(p_\pm, \varepsilon)$. Taking $\varepsilon$ small and $L$ large gives $R_{g_{\mathrm{comp}}} \ge 20 > 0$ and $\frac{1}{3} R_{g_{\mathrm{comp}}}\mathrm{id}_{\Lambda^+} - 2W^+_{g_{\mathrm{comp}}} \ge 6\,\mathrm{id}_{\Lambda^+} > 0$ globally, with $g_{\mathrm{comp}} \equiv g_{S^4}$ on $B(p_\pm, r_1)$.
+
+\emph{Step 2: Explicit conformal grafting of unit PSC cylinders.} On $B(p, r_1) \setminus \{p\}$ in polar angle $\theta \in (0, \theta_0]$ ($\theta_0 := \sqrt{2}\,r_1 < \pi/2$), $g_{S^4} = \frac{1}{2}(d\theta^2 + \sin^2\theta\, g_{S^3})$. Setting $t := \log\tan(\theta/2) \in (-\infty, t_0]$ ($t_0 < 0$) gives $g_{S^4} = u_0(t)^2 g_0$ with $g_0 := dt^2 + g_{S^3}$ ($R_{g_0} \equiv 6$) and $u_0(t) := 2^{-1/2}\operatorname{sech}(t)$. For $u(t) = e^{v(t)}$,
+\[
+R_{u^2 g_0} \;=\; u^{-3}(-6 u'' + 6 u) \;=\; 6 u^{-2}\bigl(1 - v''(t) - v'(t)^2\bigr).
+\]
+Here $v_0'(t) = -\tanh(t) \in (0, 1)$ and $v_0''(t) = -\operatorname{sech}^2(t) < 0$. Put $\alpha := -\tanh(t_0 - 1) \in (0, 1)$ and $\delta_1 := 1 - \alpha^2 = \operatorname{sech}^2(t_0 - 1) > 0$. Choose $\varepsilon_1 \in (0, 1)$ small, $t_1 < t_0 - 1$ with $(t_0 - 1) - t_1 > 4/\delta_1$, and a smooth $\phi : (-\infty, t_0] \to [0, \alpha]$ agreeing with $-\tanh(t)$ on $[t_0 - \varepsilon_1, t_0]$, increasing $\phi'$ smoothly to $0$ (flat to all orders at $t_0 - 1$) as $t$ decreases from $t_0 - \varepsilon_1$ to $t_0 - 1$ within $[-\operatorname{sech}^2(t), 0]$, ramping $\phi$ smoothly from $0$ at $t_1$ up to $\phi(t_0 - 1)$ at $t_0 - 1$ with $0 \le \phi' \le \delta_1/2$, and vanishing for $t \le t_1$. Setting $v(t) := v_0(t_0) - \int_t^{t_0}\phi(s)\,ds$ gives $v'' + (v')^2 = \phi' + \phi^2 \le 1 - \delta_1/2 < 1$, so $R_{e^{2v}g_0} \ge 3\delta_1 e^{-2v} > 0$ and $v(t) \equiv \log c_1$ for $t \le t_1$. Finally, on a sufficiently long tail $[t_2, t_1]$ ($t_2 < t_1$), smoothly interpolate $\tilde{v}$ from $\log c_1$ to $0$ with $|\tilde{v}'| \le 1/3$ and $|\tilde{v}''| \le 1/3$, vanishing for $t \le t_2$; then $\tilde{v}'' + (\tilde{v}')^2 \le 4/9 < 1$ gives $R_{e^{2\tilde{v}}g_0} \ge \frac{10}{3} e^{-2\tilde{v}} > 0$. Setting $g_{\mathrm{cyl}} := e^{2\tilde{v}} g_0$ on the two punctured caps (reversing $t$ at $p_+$) and $g_{\mathrm{comp}}$ outside proves (2) (and conformally flat caps preserve $\frac{1}{3} R_{g_{\mathrm{cyl}}} - 2W^+_{g_{\mathrm{cyl}}} > 0$ globally).
+\end{proof}
+
+\subsection{Surgery cancellation and Yamabe invariance for \texorpdfstring{$H_g$}{Hg}}\label{app:surgery}
+
+\begin{proof}[Proof of Lemma~\ref{lem:hg-cancel}]
+This is~\cite[Proposition~4 and \S 4]{AP26}; we record the three steps confirming independence of spin structure and $b_2(N)$.
+
+\emph{1. Framing invariance of product-circle surgery.} Write $H_g = \#^g(S^1 \times S^3)$ with disjoint standard circles $\gamma_1, \dots, \gamma_g$ and tubular neighborhoods $\nu(\gamma_i) \cong S^1 \times D^3$ disjoint from the connected-sum ball. Product-framed surgery on $\gamma_1, \dots, \gamma_g$ recovers $N$. The two oriented normal framings of $\gamma_i$ ($\pi_1(\mathrm{SO}(3)) \cong \mathbb{Z}/2$) differ by the twist $(t, x) \mapsto (t, R_t x)$ on $S^1 \times S^2$ with $R_t = \mathrm{id}$ on a subinterval $I_0 \subset S^1$, which extends over the complement $(S^1 \times S^3) \setminus \operatorname{int}\nu(\gamma_i) \cong S^1 \times D^3$ fixing the connected-sum ball over $I_0$, independently of $N$. Thus surgery with either oriented framing recovers $N$.
+
+\emph{2. Simply connected case ($n = 1$).} Here $\pi_1(N \# H_g) \cong F_g$ on $[\gamma_1], \dots, [\gamma_g]$. Realizing any automorphism of $F_g$ by a self-diffeomorphism of $H_g = \partial((\natural^g S^1 \times D^3) \times [-1, 1])$~\cite[Lemma~2]{LP72} fixed on the connected-sum ball arranges that each $f(\gamma_i)$ is freely homotopic to $\gamma'_i \subset N' \# H_g$. By general position in dimension $4$, disjoint freely homotopic circles are ambiently isotopic; pushing forward framings along $f$ and applying Step~1 yields $N \cong N'$ with the orientation sign of $f$.
+
+\emph{3. Cyclic case ($n \ge 2$).} Identify $\pi_1(N \# H_g) \cong A * F_g$ ($A := \mathbb{Z}/n$). By the Fuchs--Rabinovich presentation~\cite{Gil87} (see also~\cite[Theorem~5.2]{Mar23}), $\operatorname{Out}(A * F_g)$ is generated by $\operatorname{Aut}(A)$, Nielsen transformations of $F_g$, multiplications $x_i \mapsto a x_i$ and $x_i \mapsto x_i a$ ($a \in A$), and partial conjugations of $A$ by $x_i$ (which modulo global conjugation are basis changes in $F_g$). Because $\operatorname{Aut}(A)$ normalizes multiplications and Nielsen moves, and each $x_i \mapsto a x_i$ or $x_i a^{-1}$ is realized by an orientation-preserving self-diffeomorphism sliding one attaching ball of the $i$-th $1$-handle around an oriented loop in $N'$ representing $a$~\cite[Proposition~4]{AP26}, post-composing $f$ reduces its outer automorphism to $\operatorname{Aut}(A)$ extended by $\mathrm{id}_{F_g}$. Hence $f(\gamma_i)$ is freely homotopic to $\gamma'_i$; general position and Step~1 conclude the proof (orientation-reversing $f$ uses a fixed reflection in normal $D^3$, extending over $D^2 \times S^2$; Theorem~\ref{thm:hg} uses only the orientation-preserving case).
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:yamabe-hg}]
+Following Petean~\cite[Proposition~3]{Pet98} and~\cite[Lemma~6]{AP26}, $N \# H_1$ arises from $N$ by oriented $0$-surgery and $N$ arises from $N \# H_1$ by oriented $1$-surgery on $S^1 \times \{p\} \subset H_1$. By Ammann--Dahl--Humbert~\cite[Corollary~1.4]{ADH13}, there exist universal constants $\Lambda_{4, 0}, \Lambda_{4, 1} > 0$ such that
+\[
+\mathcal{Y}(N \# H_1) \;\ge\; \min\{\mathcal{Y}(N),\, \Lambda_{4, 0}\} \;=\; \mathcal{Y}(N), \qquad \mathcal{Y}(N) \;\ge\; \min\{\mathcal{Y}(N \# H_1),\, \Lambda_{4, 1}\}.
+\]
+Since $\mathcal{Y}(N) \le 0 < \Lambda_{4, 1}$, the second inequality forces $\mathcal{Y}(N \# H_1) \le \mathcal{Y}(N)$, hence equality. Induction on $g$ completes the proof.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\raggedright\raggedbottom
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1.2pt plus 0.4pt}
+\interlinepenalty=10000
+\small
+
+\bibitem{AP26}
+A.~Akhmedov and B.~D.~Park,
+\emph{Homotopy four-spheres, projective planes, and circle surgery},
+preprint, arXiv:2612.08655v2, December~8, 2026.
+\url{https://arxiv.org/abs/2612.08655v2}
+
+\bibitem{ADH13}
+B.~Ammann, M.~Dahl, and E.~Humbert,
+\emph{Smooth Yamabe invariant and surgery},
+J.\ Differential Geom.\ \textbf{94} (2013), no.~1, 1--58.
+\url{https://doi.org/10.4310/jdg/1361889060}
+
+\bibitem{BKR26}
+R.~\.{I}.~Baykur, R.~C.~Kirby, and D.~Ruberman (eds.),
+\emph{K3: A New Problem List in Low-Dimensional Topology},
+Math.\ Surveys Monogr.\ \textbf{295}, Amer.\ Math.\ Soc., Providence, RI, 2026.
+
+\bibitem{Bro60}
+M.~Brown,
+\emph{A proof of the generalized Schoenflies theorem},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{66} (1960), no.~2, 74--76.
+\url{https://doi.org/10.1090/S0002-9904-1960-10400-4}
+
+\bibitem{Che26}
+W.~Chen,
+\emph{Symplectic symmetries of a hypothetical exotic $\mathbb{CP}^2$: a potential construction or a nonexistence proof},
+preprint, arXiv:2610.06746v2, October~12, 2026.
+\url{https://arxiv.org/abs/2610.06746v2}
+
+\bibitem{DW59}
+A.~Dold and H.~Whitney,
+\emph{Classification of oriented sphere bundles over a $4$-complex},
+Ann.\ of Math.\ (2) \textbf{69} (1959), no.~3, 667--677.
+\url{https://doi.org/10.2307/1970030}
+
+\bibitem{DK90}
+S.~K.~Donaldson and P.~B.~Kronheimer,
+\emph{The Geometry of Four-Manifolds},
+Oxford Mathematical Monographs, Clarendon Press, Oxford, 1990.
+\url{https://doi.org/10.1093/oso/9780198535539.001.0001}
+
+\bibitem{Fre82}
+M.~H.~Freedman,
+\emph{The topology of four-dimensional manifolds},
+J.\ Differential Geom.\ \textbf{17} (1982), no.~3, 357--453.
+\url{https://doi.org/10.4310/jdg/1214437136}
+
+\bibitem{Gil87}
+N.~D.~Gilbert,
+\emph{Presentations of the automorphism group of a free product},
+Proc.\ London Math.\ Soc.\ (3) \textbf{54} (1987), no.~1, 115--140.
+\url{https://doi.org/10.1112/plms/s3-54.1.115}
+
+\bibitem{GL80}
+M.~Gromov and H.~B.~Lawson, Jr.,
+\emph{The classification of simply connected manifolds of positive scalar curvature},
+Ann.\ of Math.\ (2) \textbf{111} (1980), no.~3, 423--434.
+\url{https://doi.org/10.2307/1971103}
+
+\bibitem{GL98}
+M.~J.~Gursky and C.~LeBrun,
+\emph{Yamabe invariants and $\mathrm{Spin}^c$ structures},
+Geom.\ Funct.\ Anal.\ \textbf{8} (1998), no.~6, 965--977.
+\url{https://doi.org/10.1007/s000390050120}
+
+\bibitem{IL03}
+M.~Ishida and C.~LeBrun,
+\emph{Curvature, connected sums, and Seiberg--Witten theory},
+Comm.\ Anal.\ Geom.\ \textbf{11} (2003), no.~5, 809--836.
+\url{https://doi.org/10.4310/cag.2003.v11.n5.a1}
+
+\bibitem{Kir97}
+R.~Kirby (ed.),
+\emph{Problems in Low-Dimensional Topology},
+in Geometric Topology (Athens, GA, 1993), AMS/IP Stud.\ Adv.\ Math.\ \textbf{2.2}, Amer.\ Math.\ Soc., Providence, RI, 1997, pp.~35--473.
+
+\bibitem{Kob87}
+O.~Kobayashi,
+\emph{Scalar curvature of a metric with unit volume},
+Math.\ Ann.\ \textbf{279} (1987), no.~2, 253--265.
+\url{https://doi.org/10.1007/BF01461722}
+
+\bibitem{Kro26}
+P.~Kronheimer,
+\emph{A symplectic homotopy $S^2 \times S^2$ and surgeries on its fixed torus},
+Hexagon Math 2612.00992v1, December~10, 2026.
+\url{https://hexagonmath.org/2612.00992v1}
+
+\bibitem{LP72}
+F.~Laudenbach and V.~Po\'enaru,
+\emph{A note on $4$-dimensional handlebodies},
+Bull.\ Soc.\ Math.\ France \textbf{100} (1972), 337--344.
+\url{https://doi.org/10.24033/bsmf.1741}
+
+\bibitem{LeB99}
+C.~LeBrun,
+\emph{Kodaira dimension and the Yamabe problem},
+Comm.\ Anal.\ Geom.\ \textbf{7} (1999), no.~1, 133--156.
+\url{https://doi.org/10.4310/cag.1999.v7.n1.a5}
+
+\bibitem{Lic63}
+A.~Lichnerowicz,
+\emph{Spineurs harmoniques},
+C.\ R.\ Acad.\ Sci.\ Paris \textbf{257} (1963), 7--9.
+
+\bibitem{Mar23}
+A.~Marchand,
+\emph{Free representations of outer automorphism groups of free products via characteristic abelian coverings},
+J.\ Group Theory \textbf{26} (2023), 399--420.
+\url{https://doi.org/10.1515/jgth-2021-0154}
+
+\bibitem{Oba71}
+M.~Obata,
+\emph{The conjectures on conformal transformations of Riemannian manifolds},
+J.\ Differential Geom.\ \textbf{6} (1971), no.~2, 247--258.
+\url{https://doi.org/10.4310/jdg/1214430407}
+
+\bibitem{OAI-X}
+OpenAI,
+\emph{Exotic four-spheres detected by Khovanov homology},
+preprint, December~4, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf}
+
+\bibitem{OAI-F}
+OpenAI,
+\emph{Gluing, sweep operators and skein width in dimension four},
+preprint, December~4, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf}
+
+\bibitem{OAI-D}
+OpenAI,
+\emph{Polynomial monopole degrees and infinitely many exotic four-spheres},
+preprint, December~4, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf}
+
+\bibitem{OAI-M}
+OpenAI,
+\emph{The connected-sum monoid of smooth homotopy four-spheres},
+preprint, December~4, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf}
+
+\bibitem{OAI-E}
+OpenAI,
+\emph{The exact Yamabe invariant of an exotic four-sphere},
+preprint, December~4, 2026, commit \texttt{0a7d702}.
+\url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf}
+
+\bibitem{Pet98}
+J.~Petean,
+\emph{Computations of the Yamabe invariant},
+Math.\ Res.\ Lett.\ \textbf{5} (1998), no.~6, 703--709.
+\url{https://doi.org/10.4310/mrl.1998.v5.n6.a1}
+
+\bibitem{Rei24}
+P.~Reiser,
+\emph{Positive Ricci curvature on twisted suspensions},
+Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2024}, no.~22, 14115--14137.
+\url{https://doi.org/10.1093/imrn/rnae231}
+
+\bibitem{Ros07}
+J.~Rosenberg,
+\emph{Manifolds of positive scalar curvature: a progress report},
+Surv.\ Differ.\ Geom.\ \textbf{11} (2007), 259--294.
+\url{https://doi.org/10.4310/sdg.2006.v11.n1.a9}
+
+\bibitem{Sza26}
+Z.~Szab\'o,
+\emph{An exotic symplectic $\mathbb{CP}^2 \# \overline{\mathbb{CP}}^2$},
+Hexagon Math 2612.01009v2, December~10, 2026.
+\url{https://hexagonmath.org/2612.01009v2}
+
+\bibitem{Ver26}
+A.~Verjovsky,
+\emph{Conditional consequences of the proposed exotic four-spheres for four-manifolds and solenoids},
+preprint, arXiv:2612.09805v1, December~6, 2026.
+\url{https://arxiv.org/abs/2612.09805v1}
+
+\end{thebibliography}
+}
+
+\end{document}

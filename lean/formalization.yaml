@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: A sharp finite test for unsigned polynomial comparisons
+  description: >-
+    Lean proves that d selected rows per test suffice to characterize when
+    zero constraints and shift-closed comparisons admit a rational
+    polynomial of degree at most d with prescribed values 0 and c at
+    zero and one, for d positive and c rational and nonzero. Each test
+    allows its own real table and only compares squares. The seed and
+    prefix difference equations are additional. The number of tests,
+    indices and difference orders can be unbounded. A finite parity
+    obstruction rules out every increasing pair. The proof gives a
+    minimum-degree polynomial in the feasible case and two families
+    showing that d−1 rows do not suffice. This extends the scalar
+    argument of Theorem 6.3. Geometric realization, nondiffeomorphism
+    and Yamabe estimates are outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CO]
+  msc2020: [41A05, 39A06]
+sources:
+- title: "CP², 2CP², and 3CP² Admit Infinitely Many Unmarked Exotic Smoothings with Negative Yamabe Invariant"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25156376
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25156376
+  relationship: adapts
+  note: >-
+    Version 1.02, Theorem 6.3, Steps 1 and 2, equations (E1)–(E4).
+    The paper has d = 5L + 3, a nonzero rational seed, signed comparison
+    equations and real solutions for every finite subsystem. The sharp
+    unsigned row bound and the two sharpness families are extensions.
+status:
+  completeness: partial
+  scope: >-
+    UnsignedDiagram.sharp_unsigned_diagram_threshold is the sole comparison.
+    Its data are scalar and combinatorial. RegistryChallenge contains one
+    deliberate comparison placeholder. RegistrySolution and the supporting
+    library have no open proofs or custom axioms. The 12 supporting results
+    of ExoticCP2 are outside the comparison. Their energy and geometric
+    deductions retain explicit hypotheses, including the integrated data
+    and the two structures for gauge theory and smooth topology.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, OpenAI Codex developed the unsigned
+      test theorem, its proof and the comparison package. Google Gemini
+      developed the supporting library. Separate sessions of OpenAI Codex
+      and Google Gemini checked the statement and scope independently of
+      the authoring sessions. No human proof review is claimed.
+fidelity:
+  divergences: >-
+    The paper uses rational linear extension and periodicity of a squared
+    polynomial. The comparison interpolates each finite real table and
+    uses integer binomial weights in Newton's formula to propagate a parity
+    obstruction backwards along an arithmetic progression. It addresses the part
+    with shift closure and nonzero seed. The sharper test counts selected
+    zero and pair rows together. It supplies no geometric examples and
+    does not assert emptiness of the geometric exceptional set.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the finite prefix equations against
+    the paper, the parity obstruction, both sharpness examples and the
+    scope of the separate supporting results.
+alignment:
+  namespace: UnsignedDiagram
+  statements:
+  - source: >-
+      Fix a positive integer d and a nonzero rational c. Let E contain
+      only positive integers and let R be a relation on the natural numbers
+      preserved by adding a common nonnegative shift. Each selection of
+      at most d rows in total, either v(j) = 0 for j in E or v(i)^2 = v(j)^2
+      for i < j with R(i,j), must have a real table with v(0) = 0,
+      v(1) = c and vanishing binomial differences at zero of orders d+1
+      through the largest selected index or 1, whichever is larger.
+      Passing every such test is equivalent to R having no increasing
+      pair and E being finite of size less than d with 1 excluded.
+      For each fixed assignment of signs ±1 it is also equivalent to
+      the existence of a rational polynomial of degree at most d with
+      the same seed and zeros, satisfying all signed comparisons. When
+      feasible, c times x times the product of (x−j)/(1−j) over E attains
+      minimum degree 1 + |E| and has positive integer zeros exactly E,
+      the common forced positive zeros. With no zero rows and all pairs
+      (i,i+1) for i at least one, every selection of at most d−1 rows
+      even permits exact equality but the d-row square tests fail.
+      The same budget distinction holds for any d distinct zeros at
+      indices at least two and no comparisons.
+    lean: UnsignedDiagram.sharp_unsigned_diagram_threshold
+    module: RegistryChallenge
+    status: proved

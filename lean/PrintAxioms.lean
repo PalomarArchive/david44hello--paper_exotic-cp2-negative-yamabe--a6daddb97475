@@ -1,0 +1,23 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import ExoticCP2.Paper.Statements
+import RegistrySolution
+
+#check @UnsignedDiagram.sharp_unsigned_diagram_threshold
+#print axioms UnsignedDiagram.sharp_unsigned_diagram_threshold
+
+#print axioms ExoticCP2.c01_triple_twist_bundles_and_index
+#print axioms ExoticCP2.c02_orientation_signs_and_word_composition
+#print axioms ExoticCP2.c03_marked_stabilizer_index_elimination
+#print axioms ExoticCP2.c04_bare_cp2bar_spinc_cube_and_euler6
+#print axioms ExoticCP2.c05_connected_sum_m1_uniqueness_and_high_differences
+#print axioms ExoticCP2.c06_rational_extension_periodicity_and_exceptional_set
+#print axioms ExoticCP2.c07_yamabe_square_completion_and_curvature_bounds
+#print axioms ExoticCP2.c08_log_radial_cutoff_derivative_bounds
+#print axioms ExoticCP2.c09_conformal_cylinder_ode_and_psc_grafting
+#print axioms ExoticCP2.c10_yamabe_surgery_invariance_and_k4_boundary
+#print axioms ExoticCP2.c11_headline_exotic_cp2_rosenberg_and_hg
+#print axioms ExoticCP2.c12_interface_nonvacuity_witnesses
+
+#check @ExoticCP2.c11_headline_exotic_cp2_rosenberg_and_hg
